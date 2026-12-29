@@ -1,5 +1,5 @@
 /* 阶段四 · 长期战略评估 自研暗色交互工作台 */
-import { initRainAmbiance, setMood } from "/stages-fx.js?v=20261229d";
+import { initRainAmbiance, setMood } from "/stages-fx.js?v=20261229f";
 const API = "/api/station/stage4";
 let CFG = null;
 let ST = null;

@@ -7,37 +7,28 @@
 <link rel="icon" href="/tomato.png">
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/base.css">
-<link rel="stylesheet" href="/stages-common.css?v=20261229d">
+<link rel="stylesheet" href="/stages-common.css?v=20261229f">
 <style>
   body.stage-page { --stage-ring: #f5b96b; }
   .campus-map {
     width: 100%;
-    background: #0d1218;
-    border: 1px solid var(--line-dark);
-    border-radius: var(--radius-sm);
-    padding: 12px;
     margin-bottom: 16px;
   }
   .campus-map svg { width: 100%; height: auto; display: block; }
   .intel-card {
-    padding: 15px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--line-dark);
-    background: var(--panel-dark-2);
+    padding: 18px 18px 18px 0;
     display: flex;
     flex-direction: column;
     gap: 10px;
+    border-top: 1px solid rgba(255, 255, 255, .10);
   }
-  .intel-card.is-viewed {
-    border-color: color-mix(in srgb, var(--stage-ring) 45%, var(--line-dark));
-  }
+  .intel-card.is-viewed { border-top-color: color-mix(in srgb, var(--stage-ring) 55%, transparent); }
   .intel-body {
     font-size: 13px;
     color: var(--on-dark-soft);
-    line-height: 1.65;
-    padding: 10px 12px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, .03);
+    line-height: 1.7;
+    padding: 2px 0 2px 14px;
+    border-left: 1px solid rgba(255, 255, 255, .12);
   }
   .nego-log {
     display: grid;
@@ -47,12 +38,11 @@
     overflow: auto;
   }
   .nego-msg {
-    padding: 10px 12px;
-    border-radius: 8px;
-    background: #0f1419;
-    border: 1px solid var(--line-dark);
+    padding: 10px 0 10px 14px;
+    border-left: 1px solid rgba(255, 255, 255, .12);
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
     font-size: 13px;
-    line-height: 1.55;
+    line-height: 1.65;
   }
 </style>
 </head>
@@ -93,6 +83,6 @@
 <footer data-site-footer></footer>
 <div id="s1-toast" class="s-toast" hidden></div>
 <script type="module" src="/site.js"></script>
-<script type="module" src="./stage1.js?v=20261229d"></script>
+<script type="module" src="./stage1.js?v=20261229f"></script>
 </body>
 </html>

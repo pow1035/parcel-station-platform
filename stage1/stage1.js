@@ -1,5 +1,5 @@
 /* 阶段一 · 创业投资选址 自研暗色交互工作台 */
-import { initRainAmbiance, setMood, renderIntercomFeed } from "/stages-fx.js?v=20261229d";
+import { initRainAmbiance, setMood, renderIntercomFeed } from "/stages-fx.js?v=20261229f";
 const API = "/api/station/stage1";
 let CFG = null;
 let ST = null;

@@ -1,5 +1,5 @@
 /* 阶段三 · 服务与竞争优化 自研暗色交互工作台 */
-import { initRainAmbiance, setMood, animateCountUp, renderIntercomFeed } from "/stages-fx.js?v=20261229d";
+import { initRainAmbiance, setMood, animateCountUp, renderIntercomFeed } from "/stages-fx.js?v=20261229f";
 const API = "/api/station/stage3";
 let CFG = null;
 let ST = null;
@@ -338,8 +338,8 @@ function renderScore() {
     <div>
       <div class="stage-kicker">Stage 03 Evaluation</div>
       <h2 style="margin:0 0 6px;color:var(--on-dark)">两期经营综合评审<span class="status-chip ${stMeta.cls}">${esc(stMeta.label)}</span></h2>
-      <p style="margin:0;font-size:13.5px;color:var(--on-dark-soft)">
-        服务管控 ${sc.service} 分 · 市场竞争 ${sc.market} 分 · 派费谈判 ${sc.negotiation} 分
+      <p class="score-subs">
+        <span>服务管控 <b>${sc.service}</b> 分</span><span>市场竞争 <b>${sc.market}</b> 分</span><span>派费谈判 <b>${sc.negotiation}</b> 分</span>
       </p>
     </div>
     <div style="display:flex;align-items:center;gap:20px">

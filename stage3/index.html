@@ -7,19 +7,11 @@
 <link rel="icon" href="/tomato.png">
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/base.css">
-<link rel="stylesheet" href="/stages-common.css?v=20261229d">
+<link rel="stylesheet" href="/stages-common.css?v=20261229f">
 <style>
   body.stage-page { --stage-ring: #ff8bc2; }
   .diag-list { display: grid; gap: 10px; }
-  .diag-item {
-    padding: 12px 14px;
-    border-radius: var(--radius-sm);
-    background: var(--panel-dark-2);
-    border-left: 3px solid var(--stage-ring);
-    border-top: 1px solid var(--line-dark);
-    border-right: 1px solid var(--line-dark);
-    border-bottom: 1px solid var(--line-dark);
-  }
+  .diag-item { border-radius: 0; }
   .grade-pill {
     display: inline-grid;
     place-items: center;
@@ -32,12 +24,7 @@
     background: var(--stage-ring);
     color: #101418;
   }
-  .kb-card {
-    padding: 14px;
-    border-radius: var(--radius-sm);
-    background: var(--panel-dark-2);
-    border: 1px solid var(--line-dark);
-  }
+  .kb-card { border-radius: 0; }
 </style>
 </head>
 <body class="stage-page" data-tone="dark" data-page="stage3">
@@ -77,6 +64,6 @@
 <footer data-site-footer></footer>
 <div id="s3-toast" class="s-toast" hidden></div>
 <script type="module" src="/site.js"></script>
-<script type="module" src="./stage3.js?v=20261229d"></script>
+<script type="module" src="./stage3.js?v=20261229f"></script>
 </body>
 </html>
