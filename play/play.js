@@ -152,8 +152,9 @@
       return;
     }
     if (runStatus === "closed") {
-      // closed：锁定输入，展示已公布结果（若有）
+      // closed：锁定输入，展示已公布结果（若有）；底部决策台一并收起，避免误以为还能继续决策
       els.runGate.hidden = true;   // 不挡已公布的结果视图；提交锁死由服务端 423 保证
+      if (els.actionPanel) els.actionPanel.hidden = true;
       hideGameChrome();
       if (publishedResult) {
         showPublishedResult(publishedResult);
@@ -166,6 +167,7 @@
     }
     // active：正常经营视图（bootPhase 交给 loadState/showGame 在数据到位后再切 playing）
     els.runGate.hidden = true;
+    if (els.actionPanel) els.actionPanel.hidden = false;
     if (bootPhase === "loading" || bootPhase === "closed-view" || bootPhase === "locked-waiting" || state === null) {
       loadState();
     } else if (prevStatus !== "active") {

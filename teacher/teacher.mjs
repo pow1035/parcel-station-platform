@@ -142,6 +142,10 @@ function renderScores(scores) {
     tbody.appendChild(emptyRow(5, "成绩尚未公布：结束本轮实训并出分后展示"));
     return;
   }
+  if (!scores.scores.length) {
+    tbody.appendChild(emptyRow(5, "本轮暂无学生提交成绩"));
+    return;
+  }
   scores.scores.forEach((s) => {
     const tr = document.createElement("tr");
     tr.appendChild(cell(s.rank != null ? String(s.rank) : "-"));

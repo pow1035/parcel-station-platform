@@ -2477,6 +2477,7 @@ body[data-page="stage3"] .s-split:has(.decision-options) .kpi-card:first-child {
 .fanchart-svg:focus { outline: none; }
 .fanchart-svg:focus-visible { outline: 1px solid var(--stage-ring); outline-offset: 3px; border-radius: 3px; }
 .fanchart-tooltip {
+  display: block;
   position: absolute;
   z-index: 8;
   min-width: 178px;
@@ -2491,6 +2492,8 @@ body[data-page="stage3"] .s-split:has(.decision-options) .kpi-card:first-child {
   pointer-events: none;
   font-variant-numeric: tabular-nums;
 }
+.fanchart-tooltip[hidden] { display: none !important; }
+.fanchart-tooltip.is-visible { display: block; }
 .fanchart-tooltip > div:not(.fht-title) { display: flex; justify-content: space-between; gap: 16px; }
 .fanchart-tooltip span { color: #b6c3cc; }
 .fanchart-tooltip b { font-weight: 600; white-space: nowrap; }

@@ -274,3 +274,40 @@ def test_journey_endpoint(client):
     assert j["stages"]["stage3"]["status"] == "done"
     assert j["stages"]["stage3"]["detail"]["grade"] == "A"
     assert j["completed_count"] >= 1
+
+
+def test_stage3_review_complaint_direction(client):
+    """复盘须分别说清「本期新增投诉」与「累计投诉」的方向：新增下降时累计仍可能上升。"""
+    _signup(client, "s3_review_dir@buct.edu.cn", "复盘同学")
+    d = client.post("/stage3/demo").json()
+    base, r2 = d["baseline"], d["r2"]
+    text = d["review"]["items"][0]["text"]
+    cum_row = next(x for x in d["ledger"] if x["name"] == "累计投诉")
+    assert cum_row["change"] > 0, "示范组合下累计投诉应上升"
+    assert r2["newComplaints"] < base["lastComplaints"]
+    assert f"本期新增投诉减少 {base['lastComplaints'] - r2['newComplaints']} 起" in text
+    assert f"累计投诉仍在上升（{base['cumComplaints']} 起 → {r2['cumComplaints']} 起" in text
+    assert "新增投诉减少 -" not in text
+    assert text in d["report"]
+
+    from stages.stage3 import engine as s3e
+    # 新增投诉反而增加时，不能写成「减少」
+    b = dict(base)
+    worse_r2 = dict(r2, newComplaints=base["lastComplaints"] + 4,
+                    cumComplaints=base["cumComplaints"] + 9)
+    rev = s3e.build_review(b, d["r1"], worse_r2, d["score"])
+    t = rev["items"][0]["text"]
+    assert "本期新增投诉增加 4 起" in t
+    assert "累计投诉仍在上升" in t
+    assert "减少" not in t.split("本期新增投诉")[1].split("起")[0]
+
+
+def test_stage4_knowledge_card_max_points(client):
+    """知识点卡配置须带每格满分，避免前端显示「满分 undefined」。"""
+    _signup(client, "s4_kc_max@buct.edu.cn", "战略同学")
+    kc = client.get("/stage4/config").json()["knowledge_cards"]
+    assert [c["max"] for c in kc["swot"]] == [2.5] * 4
+    assert [c["max"] for c in kc["pest"]] == [2.0] * 4
+    assert [c["max"] for c in kc["concl"]] == [3, 2, 2]
+    assert sum(c["max"] for c in kc["swot"]) == 10
+    assert sum(c["max"] for c in kc["pest"]) == 8

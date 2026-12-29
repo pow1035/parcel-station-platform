@@ -725,11 +725,21 @@ function renderStep6() {
   <section class="s-panel">
     <div class="s-panel-head"><h3>全过程复盘要点</h3></div>
     <div class="s-grid-2">
-      ${Object.entries(debrief.process).map(([k, v]) => `<div class="kpi-card"><div class="kpi-label">${esc(k)}</div><div class="kpi-sub" style="color:var(--on-dark-soft)">${esc(v)}</div></div>`).join("")}
+      ${processEntries(debrief.process).map(([k, v], i) => `<div class="kpi-card"><div class="kpi-label">${i + 1}. ${esc(k)}</div><div class="kpi-sub" style="color:var(--on-dark-soft)">${esc(v)}</div></div>`).join("")}
     </div>
   </section>` : ""}
   </div>
   </div>`;
+}
+
+// 后端复盘 process 为 [(段名, 文本), ...]；兼容对象形式 {段名: 文本}
+function processEntries(proc) {
+  const list = Array.isArray(proc) ? proc : Object.entries(proc || {});
+  return list.map((item) => {
+    if (Array.isArray(item)) return [String(item[0] ?? ""), String(item[1] ?? "")];
+    if (item && typeof item === "object") return [String(item.label || item.title || item.name || ""), String(item.text || item.detail || "")];
+    return ["", String(item ?? "")];
+  });
 }
 
 function collectDraftFromDom() {

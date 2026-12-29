@@ -201,6 +201,7 @@ function bindFanChartHover() {
       + '<div><span>期望距止损</span>' + gapText(exp) + '</div>'
       + '<div><span>低值距止损</span>' + gapText(low) + '</div>';
     tip.hidden = false;
+    tip.classList.add("is-visible");
 
     const matrix = svg.getScreenCTM();
     if (!matrix) return;
@@ -216,6 +217,7 @@ function bindFanChartHover() {
   };
   const hide = () => {
     tip.hidden = true;
+    tip.classList.remove("is-visible");
     hover.setAttribute("visibility", "hidden");
   };
   const fromPointer = (ev) => {
@@ -611,7 +613,7 @@ function renderReview() {
   const cellInputs = (list, storeKey, minChars) => list.map((c) => {
     const val = (ST[storeKey] || {})[c.key] || "";
     return `<div class="s-field">
-      <label><span>${esc(c.name || c.label || c.key)}（满分 ${c.max}）</span><span class="s-panel-note">${val.trim().length} 字（建议 &ge; ${minChars} 字且含具体数字）</span></label>
+      <label><span>${esc(c.name || c.label || c.key)}${Number.isFinite(Number(c.max)) && c.max != null ? `（满分 ${Number(c.max)}）` : ""}</span><span class="s-panel-note">${val.trim().length} 字（建议 &ge; ${minChars} 字且含具体数字）</span></label>
       <textarea class="s-textarea" data-kc="${storeKey}:${c.key}" maxlength="${kc.char_limit}" placeholder="${esc(c.hint || "")}">${esc(val)}</textarea>
     </div>`;
   }).join("");

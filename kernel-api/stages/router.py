@@ -673,8 +673,9 @@ def build_stages_router(school_db: Any, user_of_fn: Callable[[Request], dict]) -
             "seed_default": s4c.SEED_DEFAULT,
             "review_causes": S4_REVIEW_CAUSES,
             "knowledge_cards": {
-                "swot": s4k.SWOT_CELLS,
-                "pest": s4k.PEST_CELLS,
+                # SWOT 共 10 分、PEST 共 8 分，按格均分（与 stage4_knowledge.score_knowledge 一致）
+                "swot": [{**c, "max": round(10.0 / len(s4k.SWOT_CELLS), 1)} for c in s4k.SWOT_CELLS],
+                "pest": [{**c, "max": round(8.0 / len(s4k.PEST_CELLS), 1)} for c in s4k.PEST_CELLS],
                 "concl": s4k.CONCLUSION_QS,
                 "swot_min": s4k.SWOT_MIN,
                 "pest_min": s4k.PEST_MIN,

@@ -197,7 +197,7 @@ body[data-tone="dark"]::before {
   border-radius: var(--radius-full);
   background: transparent;
   color: var(--ink-muted);
-  opacity: 0;
+  opacity: .72;
   transition:
     opacity var(--dur-fast) var(--ease-out),
     background-color var(--dur-fast) var(--ease-out),

@@ -29,6 +29,14 @@
     }
   }
 
+  function clearStatusOnEdit(form, statusEl, inputs) {
+    if (!form) return;
+    form.addEventListener("input", () => {
+      if (!statusEl || !statusEl.classList.contains("is-error")) return;
+      setStatus(statusEl, inputs, "", "");
+    });
+  }
+
   function shakeForm(form) {
     if (!form) return;
     form.classList.remove("has-error");
@@ -89,6 +97,7 @@
     const loginStatus = document.querySelector("[data-login-status]");
     const loginInputs = [loginEmail, loginPassword];
     bindPasswordToggle(document.querySelector("[data-password-toggle]"), loginPassword);
+    clearStatusOnEdit(signinForm, loginStatus, loginInputs);
 
     // ---- 登录提交 ----
     signinForm.addEventListener("submit", async (event) => {
@@ -131,6 +140,7 @@
     const signupStatus = document.querySelector("[data-signup-status]");
     const signupInputs = [signupName, signupEmail, signupPassword, signupPassword2];
     bindPasswordToggle(document.querySelector("[data-signup-password-toggle]"), signupPassword);
+    clearStatusOnEdit(signupForm, signupStatus, signupInputs);
     // 隐藏验证码相关控件（如果模板里还有残留）
     document.querySelectorAll("[data-send-code], #signup-code, [data-code-status]").forEach((n) => {
       n.closest("label") ? n.closest("label").hidden = true : (n.hidden = true);

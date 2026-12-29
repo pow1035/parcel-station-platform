@@ -50,6 +50,7 @@ function channelForRole(roleName) {
 }
 
 let KB_FILTER = "全部";
+let KB_QUERY = "";
 
 const $ = (id) => document.getElementById(id);
 
@@ -426,19 +427,26 @@ function renderScore() {
 
 function renderKb() {
   const courses = ["全部", "运营管理", "组织行为学", "市场营销"];
+  const q = KB_QUERY.trim().toLowerCase();
   const items = (CFG.knowledge || []).filter((k) => {
-    if (KB_FILTER === "全部") return true;
-    return String(k.course || k.domain || "").includes(KB_FILTER);
+    if (KB_FILTER !== "全部" && !String(k.course || k.domain || "").includes(KB_FILTER)) return false;
+    if (!q) return true;
+    const blob = [k.id, k.title, k.name, k.course, k.domain, k.point, k.summary, k.desc, k.content, k.formula, k.use]
+      .filter((x) => x != null).map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join(" ").toLowerCase();
+    return blob.includes(q);
   });
   return `
   <section class="s-panel">
     <div class="s-panel-head">
       <h2>阶段三知识清单（共 ${(CFG.knowledge || []).length} 条）</h2>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <div class="kb-tools" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <input type="search" id="kb-search" class="s-input kb-search" value="${esc(KB_QUERY)}" placeholder="搜索标题、要点、公式或用法" aria-label="搜索知识清单" autocomplete="off" style="min-width:240px;padding:6px 10px;font-size:12.5px">
         ${courses.map((c) => `<button type="button" class="s-btn ${KB_FILTER === c ? "s-btn-primary" : ""}" data-kb-filter="${c}" style="padding:5px 12px;font-size:12.5px">${c}</button>`).join("")}
       </div>
     </div>
+    <p class="s-panel-note kb-count" id="kb-count" style="margin:0 0 10px">${KB_QUERY.trim() || KB_FILTER !== "全部" ? `筛选结果 ${items.length} 条` : ""}</p>
     <div class="kb-grid">
+      ${items.length ? "" : '<div class="empty-note">没有匹配的知识点，换个关键词或分类试试。</div>'}
       ${items.map((k) => `<article class="kb-card">
         <div class="choice-title"><span>${esc(k.id || "")} · ${esc(k.title || k.name || "")}</span><span class="s-tag s-tag-accent">${esc(k.course || k.domain || "")}</span></div>
         <div class="kb-line">${esc(k.point || k.summary || k.desc || k.content || "")}</div>
@@ -480,12 +488,20 @@ function bindEvents() {
     $("inp-b-json").addEventListener("change", async (ev) => {
       const f = ev.target.files?.[0];
       if (!f) return;
+      let parsed;
       try {
-        const parsed = JSON.parse(await f.text());
+        parsed = JSON.parse(await f.text());
+      } catch (e) {
+        toast("上传的文件不是合法的 JSON 格式，请检查后重试", true);
+        ev.target.value = "";
+        return;
+      }
+      try {
         ST = await api("/baseline", "POST", { mode: "custom", data: parsed });
         toast("已导入阶段二基线 JSON");
         render();
-      } catch (e) { toast(e.message || "JSON 格式无效", true); }
+      } catch (e) { toast(e.message || "导入失败，请检查文件内容后重试", true); }
+      ev.target.value = "";
     });
   }
 
@@ -543,6 +559,19 @@ function bindEvents() {
       render();
     });
   });
+  const kbSearch = $("kb-search");
+  if (kbSearch) {
+    kbSearch.addEventListener("input", () => {
+      KB_QUERY = kbSearch.value;
+      const pos = kbSearch.selectionStart;
+      render();
+      const again = $("kb-search");
+      if (again) {
+        again.focus();
+        try { again.setSelectionRange(pos, pos); } catch (e) { /* search 输入框不支持时忽略 */ }
+      }
+    });
+  }
 }
 
 function render() {

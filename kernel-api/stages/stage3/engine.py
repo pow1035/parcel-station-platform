@@ -156,11 +156,37 @@ def build_review(base: Mapping[str, Any], r1: Mapping[str, Any], r2: Mapping[str
     sat_ok = sat_gain >= 5
     err_ok = err_gain >= 0.02
     cut_ok = cut >= 5
+
+    def _err_phrase() -> str:
+        pts = err_gain * 100
+        if pts > 0.05:
+            return f"错件率下降 {pts:.1f} 个百分点"
+        if pts < -0.05:
+            return f"错件率上升 {-pts:.1f} 个百分点"
+        return "错件率基本持平"
+
+    def _new_phrase() -> str:
+        before, after = int(round(float(b["lastComplaints"]))), int(round(float(r2["newComplaints"])))
+        if after < before:
+            return f"本期新增投诉减少 {before - after} 起（上期 {before} 起 → 本期 {after} 起）"
+        if after > before:
+            return f"本期新增投诉增加 {after - before} 起（上期 {before} 起 → 本期 {after} 起）"
+        return f"本期新增投诉持平（上期 {before} 起 → 本期 {after} 起）"
+
+    def _cum_phrase() -> str:
+        # 累计投诉不清零：每期都会把新增投诉累加上去，方向要按累计值本身判断
+        before, after = int(round(float(b["cumComplaints"]))), int(round(float(r2["cumComplaints"])))
+        if after > before:
+            return f"累计投诉仍在上升（{before} 起 → {after} 起，+{after - before} 起）"
+        if after < before:
+            return f"累计投诉下降（{before} 起 → {after} 起，-{before - after} 起）"
+        return f"累计投诉持平（{before} 起 → {after} 起）"
+
     items.append({
         "title": "服务线：满意度、错件、投诉有没有同时动",
         "level": "good" if (sat_ok and err_ok) else ("warn" if (sat_ok or err_ok) else "bad"),
-        "text": (f"满意度 {sat_gain:+.1f} 分、错件率下降 {err_gain * 100:.1f} 个百分点、"
-                 f"新增投诉减少 {cut} 起（上期 {b['lastComplaints']} 起 → 本期 {r2['newComplaints']} 起）。"
+        "text": (f"满意度 {sat_gain:+.1f} 分、{_err_phrase()}、"
+                 f"{_new_phrase()}；{_cum_phrase()}。"
                  + ("三项同向，服务底盘修住了。" if (sat_ok and err_ok and cut_ok)
                     else "改善没落在同一方向：先看是满意度没兑现，还是错件没压住。")),
     })
