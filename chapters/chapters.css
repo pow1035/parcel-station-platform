@@ -522,3 +522,12 @@ body[data-tone="dark"]::before {
   font-size: 13.5px;
   cursor: pointer;
 }
+
+/* 地球背景向下渐隐，融入页面深色底色 */
+body[data-tone="dark"]::before {
+  position: absolute;
+  inset: -12px -12px auto -12px;
+  height: min(100vh, 1200px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 32%, rgba(0,0,0,.88) 47%, rgba(0,0,0,.62) 62%, rgba(0,0,0,.30) 77%, rgba(0,0,0,.09) 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 32%, rgba(0,0,0,.88) 47%, rgba(0,0,0,.62) 62%, rgba(0,0,0,.30) 77%, rgba(0,0,0,.09) 90%, transparent 100%);
+}

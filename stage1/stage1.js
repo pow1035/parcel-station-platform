@@ -1,5 +1,5 @@
 /* 阶段一 · 创业投资选址 自研暗色交互工作台 */
-import { initRainAmbiance, setMood, renderIntercomFeed } from "/stages-fx.js?v=20261229f";
+import { initRainAmbiance, setMood, renderIntercomFeed, choiceCheck } from "/stages-fx.js?v=20261229g";
 const API = "/api/station/stage1";
 let CFG = null;
 let ST = null;
@@ -101,47 +101,48 @@ function renderSandboxCallout(key) {
 }
 
 function renderCampusSvg() {
+  const W = 1000, H = 380;
   const coords = {
-    A: { x: 165, y: 218, tag: "A 北大 · 市区核心", above: false, r: 44 },
-    B: { x: 375, y: 170, tag: "B 民大 · 海淀城区", above: true, r: 48 },
-    C: { x: 655, y: 118, tag: "C 政法 · 昌平近郊", above: false, r: 54 },
-    D: { x: 925, y: 76, tag: "D 北化 · 远郊南口", above: false, r: 62 },
+    A: { x: 145, y: 278, tag: "A 北大 · 市区核心", above: false, r: 40 },
+    B: { x: 370, y: 252, tag: "B 民大 · 海淀城区", above: true, r: 40 },
+    C: { x: 630, y: 166, tag: "C 政法 · 昌平近郊", above: false, r: 40 },
+    D: { x: 852, y: 94, tag: "D 北化 · 远郊南口", above: false, r: 40 },
   };
   const focusKey = HOVER_PT || ST.point || "D";
   const nodes = Object.entries(coords).map(([k, c]) => {
     const sel = ST.point === k;
     const cmp = COMPARE_PT === k && COMPARE_PT !== ST.point;
     const p = CFG.points[k];
-    const t1 = c.above ? c.y - 44 : c.y + 38;
-    const t2 = c.above ? c.y - 26 : c.y + 56;
-    const strokeCol = sel ? "#f5b96b" : (cmp ? "#4fd1a5" : "#7e95aa");
+    const t1 = c.above ? c.y - 72 : c.y + 58;
+    const t2 = c.above ? c.y - 44 : c.y + 85;
+    const strokeCol = sel ? "#f5b96b" : (cmp ? "#4fd1a5" : "#9aafc2");
     return '<g class="map-node" data-pick-point="' + k + '" data-hover-point="' + k + '" style="cursor:pointer">'
-      + (sel ? '<circle class="map-pulse" cx="' + c.x + '" cy="' + c.y + '" r="' + Math.round(c.r * 0.55) + '" fill="rgba(245,185,107,0.14)" stroke="#f5b96b" stroke-opacity="0.55" stroke-width="1.6"/>' : "")
-      + (sel ? '<circle cx="' + c.x + '" cy="' + c.y + '" r="' + c.r + '" fill="rgba(245,185,107,0.06)" stroke="#f5b96b" stroke-opacity="0.24" stroke-dasharray="4 4"/>' : "")
-      + (cmp ? '<circle cx="' + c.x + '" cy="' + c.y + '" r="' + Math.round(c.r * 0.65) + '" fill="rgba(79,209,165,0.07)" stroke="#4fd1a5" stroke-opacity="0.38" stroke-dasharray="3 3"/>' : "")
-      + '<circle cx="' + c.x + '" cy="' + c.y + '" r="' + (sel ? 17 : 13) + '" fill="' + (sel ? "#f5b96b" : (cmp ? "#122b26" : "#16212d")) + '" stroke="' + strokeCol + '" stroke-width="' + (sel ? 3 : 2) + '"/>'
-      + '<text x="' + c.x + '" y="' + (c.y + 4.5) + '" text-anchor="middle" fill="' + (sel ? "#101418" : (cmp ? "#4fd1a5" : "#f3f8f9")) + '" font-size="13" font-weight="700">' + k + '</text>'
-      + '<text x="' + c.x + '" y="' + t1 + '" text-anchor="middle" fill="' + (sel ? "#f5b96b" : (cmp ? "#6fe3ba" : "#e3ebef")) + '" font-size="14" font-weight="600">' + esc(c.tag) + '</text>'
-      + '<text x="' + c.x + '" y="' + t2 + '" text-anchor="middle" fill="#a9b8c1" font-size="12">月租 ' + p.rent + ' · 临界派费 ' + p.critical_fee + '</text>'
+      + (sel ? '<circle class="map-pulse" cx="' + c.x + '" cy="' + c.y + '" r="24" fill="rgba(245,185,107,0.14)" stroke="#f5b96b" stroke-opacity="0.55" stroke-width="1.6"/>' : "")
+      + (sel ? '<circle cx="' + c.x + '" cy="' + c.y + '" r="' + c.r + '" fill="rgba(245,185,107,0.06)" stroke="#f5b96b" stroke-opacity="0.30" stroke-dasharray="4 4"/>' : "")
+      + (cmp ? '<circle cx="' + c.x + '" cy="' + c.y + '" r="30" fill="rgba(79,209,165,0.07)" stroke="#4fd1a5" stroke-opacity="0.45" stroke-dasharray="3 3"/>' : "")
+      + '<circle class="map-center" cx="' + c.x + '" cy="' + c.y + '" r="' + (sel ? 20 : 17) + '" fill="' + (sel ? "#f5b96b" : (cmp ? "#122b26" : "#16212d")) + '" stroke="' + strokeCol + '" stroke-width="' + (sel ? 3 : 2) + '"/>'
+      + '<text x="' + c.x + '" y="' + (c.y + 6) + '" text-anchor="middle" fill="' + (sel ? "#101418" : (cmp ? "#4fd1a5" : "#f3f8f9")) + '" font-size="17" font-weight="700">' + k + '</text>'
+      + '<text class="map-label" x="' + c.x + '" y="' + t1 + '" text-anchor="middle" fill="' + (sel ? "#f5b96b" : (cmp ? "#6fe3ba" : "#f3f8f9")) + '" font-size="23" font-weight="600">' + esc(c.tag) + '</text>'
+      + '<text class="map-label" x="' + c.x + '" y="' + t2 + '" text-anchor="middle" fill="#cbd6dd" font-size="18">月租 ' + p.rent + ' · 临界派费 ' + p.critical_fee + '</text>'
       + '</g>';
   }).join("");
 
   return '<div class="sandbox-map-wrap">'
-    + '<svg viewBox="0 0 1100 310" role="img" aria-label="四校交互式选址沙盘">'
+    + '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="四校交互式选址沙盘">'
     + '<defs>'
     + '<linearGradient id="gradLine" x1="0" x2="1" y1="1" y2="0">'
-    + '<stop offset="0%" stop-color="#4A6580" stop-opacity="0.45"/>'
+    + '<stop offset="0%" stop-color="#4A6580" stop-opacity="0.55"/>'
     + '<stop offset="100%" stop-color="#f5b96b" stop-opacity="0.88"/>'
     + '</linearGradient>'
     + '<pattern id="mapGrid" width="44" height="44" patternUnits="userSpaceOnUse">'
     + '<path d="M 44 0 L 0 0 0 44" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>'
     + '</pattern>'
     + '</defs>'
-    + '<rect x="0" y="0" width="1100" height="310" rx="10" fill="#0b1016"/>'
-    + '<rect x="0" y="0" width="1100" height="310" rx="10" fill="url(#mapGrid)"/>'
-    + '<text x="26" y="32" fill="#9fb0bd" font-size="13">市区核心（竞争密、租金高、临界派费高）</text>'
-    + '<text x="1074" y="32" text-anchor="end" fill="#f5b96b" font-size="13">远郊南口（竞争少、租金低、派费临界 0.70）</text>'
-    + '<path d="M 165 218 C 250 198, 295 182, 375 170 S 560 142, 655 118 S 845 94, 925 76" fill="none" stroke="url(#gradLine)" stroke-width="3" stroke-dasharray="7 6"/>'
+    + '<rect x="-1000" y="-1000" width="3000" height="2400" fill="#0b1016"/>'
+    + '<rect x="-1000" y="-1000" width="3000" height="2400" fill="url(#mapGrid)"/>'
+    + '<text x="24" y="34" fill="#cbd6dd" font-size="17">市区核心（竞争密、租金高、临界派费高）</text>'
+    + '<text x="976" y="362" text-anchor="end" fill="#f5b96b" font-size="17">远郊南口（竞争少、租金低、派费临界 0.70）</text>'
+    + '<path d="M 145 278 C 235 270, 280 264, 370 252 S 535 190, 630 166 S 760 126, 852 94" fill="none" stroke="url(#gradLine)" stroke-width="3" stroke-dasharray="7 6"/>'
     + nodes
     + '</svg>'
     + '<div class="sandbox-callout" id="s1-sandbox-callout">' + renderSandboxCallout(focusKey) + '</div>'
@@ -173,13 +174,13 @@ function renderRadarPanel() {
       + '<text x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="middle" fill="#c7d5de" font-size="11.5" font-weight="500">' + esc(ax.label) + '</text>';
   }).join("");
 
-  const polyOf = (scores) => scores.map((ax, i) => ptAt(i, ax.val / 100).map((v) => v.toFixed(1)).join(",")).join(" ");
-  const pPoly = '<polygon points="' + polyOf(pScores) + '" fill="rgba(245,185,107,0.24)" stroke="#f5b96b" stroke-width="2.2"/>';
-  const cPoly = cScores ? '<polygon points="' + polyOf(cScores) + '" fill="rgba(79,209,165,0.18)" stroke="#4fd1a5" stroke-width="2" stroke-dasharray="4 3"/>' : "";
+  const polyOf = (scores) => scores.map((ax, i) => (i === 0 ? "M " : "L ") + ptAt(i, ax.val / 100).map((v) => v.toFixed(1)).join(" ")).join(" ") + " Z";
+  const pPoly = '<path class="radar-poly" data-radar="primary" d="' + polyOf(pScores) + '" fill="rgba(245,185,107,0.24)" stroke="#f5b96b" stroke-width="2.2"/>';
+  const cPoly = cScores ? '<path class="radar-poly" data-radar="compare" d="' + polyOf(cScores) + '" fill="rgba(79,209,165,0.18)" stroke="#4fd1a5" stroke-width="2" stroke-dasharray="4 3"/>' : "";
 
   const dots = pScores.map((ax, i) => {
     const [x, y] = ptAt(i, ax.val / 100);
-    return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.4" fill="#f5b96b"/>';
+    return '<circle class="radar-dot" data-radar="dot-' + i + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.4" fill="#f5b96b"/>';
   }).join("");
 
   const pills = Object.keys(CFG.points).map((k) => {
@@ -222,7 +223,7 @@ function renderStep1() {
   const cards = Object.values(CFG.points).map((p) => {
     const sel = ST.point === p.key;
     return `<button type="button" class="choice-card campus-card ${sel ? "is-selected" : ""}" data-pick-point="${p.key}" aria-pressed="${sel}">
-      <div class="campus-card-top"><span class="campus-letter">${esc(p.key)}</span><span class="s-tag s-tag-accent">${esc(p.area)}</span></div>
+      <div class="campus-card-top"><span class="campus-letter">${esc(p.key)}</span><span class="campus-top-right"><span class="s-tag s-tag-accent">${esc(p.area)}</span>${choiceCheck(sel)}</span></div>
       <div class="campus-name">${esc(p.name)}</div>
       <div class="choice-desc">${esc(p.desc)}</div>
       <dl class="metric-list">
@@ -365,7 +366,7 @@ function renderStep3() {
     const sel = growth.choice === k;
     const desc = typeof info === "string" ? info : (info.desc || info.note || JSON.stringify(info));
     return `<button type="button" class="choice-card ${sel ? "is-selected" : ""}" data-growth-choice="${esc(k)}">
-      <div class="choice-title"><span>${esc(k)}</span></div>
+      <div class="choice-title"><span>${esc(k)}</span>${choiceCheck(sel)}</div>
       <div class="choice-desc">${esc(desc)}</div>
     </button>`;
   }).join("");
@@ -971,12 +972,60 @@ function bindStepEvents() {
   }
 }
 
+function snapshotRadar() {
+  const snap = new Map();
+  document.querySelectorAll(".radar-svg-box [data-radar]").forEach((el) => {
+    const cs = getComputedStyle(el);
+    if (el.classList.contains("radar-dot")) {
+      snap.set(el.dataset.radar, { cx: cs.cx, cy: cs.cy });
+    } else {
+      let d = cs.getPropertyValue("d");
+      if (!d || d === "none") d = 'path("' + el.getAttribute("d") + '")';
+      snap.set(el.dataset.radar, { d });
+    }
+  });
+  return snap;
+}
+
+function transitionRadar(previous) {
+  if (!previous || !previous.size) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const els = [...document.querySelectorAll(".radar-svg-box [data-radar]")];
+  els.forEach((el) => {
+    const prev = previous.get(el.dataset.radar);
+    el.style.transition = "none";
+    if (!prev) {
+      el.style.opacity = "0";
+      return;
+    }
+    if (prev.d) {
+      el.style.setProperty("d", prev.d);
+    } else {
+      el.style.setProperty("cx", prev.cx);
+      el.style.setProperty("cy", prev.cy);
+    }
+  });
+  if (!els.length) return;
+  void els[0].getBoundingClientRect();
+  requestAnimationFrame(() => {
+    els.forEach((el) => {
+      el.style.transition = "";
+      el.style.removeProperty("d");
+      el.style.removeProperty("cx");
+      el.style.removeProperty("cy");
+      el.style.opacity = "";
+    });
+  });
+}
+
 function render() {
+  const previousRadar = snapshotRadar();
   syncMood();
   renderTabs();
   const views = { 1: renderStep1, 2: renderStep2, 3: renderStep3, 4: renderStep4, 5: renderStep5, 6: renderStep6 };
   $("s1-view").innerHTML = (views[STEP] || renderStep1)();
   bindStepEvents();
+  transitionRadar(previousRadar);
 }
 
 initRainAmbiance("calm");

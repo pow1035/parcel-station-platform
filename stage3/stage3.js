@@ -1,5 +1,5 @@
 /* 阶段三 · 服务与竞争优化 自研暗色交互工作台 */
-import { initRainAmbiance, setMood, animateCountUp, renderIntercomFeed } from "/stages-fx.js?v=20261229f";
+import { initRainAmbiance, setMood, animateCountUp, renderIntercomFeed, choiceCheck } from "/stages-fx.js?v=20261229g";
 const API = "/api/station/stage3";
 let CFG = null;
 let ST = null;
@@ -178,8 +178,9 @@ function renderOptionGroup(groupKey, options, selectedKey, dataAttr) {
       ${options.map((o) => {
         const sel = selectedKey === o.key;
         const costTag = o.cost !== undefined ? `成本 ${o.cost} 元` : "";
-        return `<button type="button" class="choice-card ${sel ? "is-selected" : ""}" ${dataAttr}="${groupKey}:${o.key}">
-          <div class="choice-title"><span>${esc(o.name)}</span>${costTag ? `<span class="s-tag">${costTag}</span>` : ""}</div>
+        return `<button type="button" aria-pressed="${sel}" class="choice-card ${sel ? "is-selected" : ""}" ${dataAttr}="${groupKey}:${o.key}">
+          <div class="choice-title"><span class="choice-name">${esc(o.name)}</span></div>
+          <div class="choice-meta"><span class="choice-cost">${costTag}</span>${choiceCheck(sel)}</div>
           <div class="choice-desc">${esc(o.desc || "")}</div>
         </button>`;
       }).join("")}
@@ -319,6 +320,28 @@ function renderR2() {
   </div>`;
 }
 
+const LOWER_BETTER_METRICS = new Set(["错件率", "取件时长", "本期新增投诉", "累计投诉"]);
+const HIGHER_BETTER_METRICS = new Set(["满意度", "市场份额", "日均件量", "员工满意度", "合作稳定性", "NPS", "两期利润累计"]);
+
+function ledgerDeltaCell(row) {
+  const raw = row.delta ?? row.change;
+  const name = row.label || row.name || row.metric || "";
+  if (raw === undefined || raw === null || raw === "" || !Number.isFinite(Number(raw))) {
+    return '<td class="num ledger-delta is-flat">' + esc(raw ?? "-") + '</td>';
+  }
+  const d = Number(raw);
+  if (Math.abs(d) < 1e-6) return '<td class="num ledger-delta is-flat">0</td>';
+  let cls = "is-flat";
+  let meaning = "";
+  if (LOWER_BETTER_METRICS.has(name) || HIGHER_BETTER_METRICS.has(name)) {
+    const good = LOWER_BETTER_METRICS.has(name) ? d < 0 : d > 0;
+    cls = good ? "is-good" : "is-bad";
+    meaning = good ? "改善" : "恶化";
+  }
+  return '<td class="num ledger-delta ' + cls + '"' + (meaning ? ' title="' + meaning + '"' : "") + '>'
+    + (d > 0 ? "+" : "") + esc(d) + '</td>';
+}
+
 function renderScore() {
   const sc = ST.score;
   if (!sc) {
@@ -370,7 +393,7 @@ function renderScore() {
             <td class="num">${esc(row.base ?? row.baseline ?? "-")}</td>
             <td class="num">${esc(row.r1 ?? "-")}</td>
             <td class="num">${esc(row.r2 ?? "-")}</td>
-            <td class="num">${esc(row.delta ?? row.change ?? "-")}</td>
+            ${ledgerDeltaCell(row)}
           </tr>`).join("")}
         </tbody>
       </table>

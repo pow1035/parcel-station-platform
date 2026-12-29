@@ -57,9 +57,62 @@ export function setMood(mood) {
   }
 }
 
+export function choiceCheck(selected) {
+  return '<span class="choice-check' + (selected ? " is-on" : "") + '" aria-hidden="true">'
+    + '<svg viewBox="0 0 18 18" width="18" height="18" focusable="false">'
+    + '<circle cx="9" cy="9" r="8.25" fill="currentColor"/>'
+    + '<path d="M5.2 9.2l2.5 2.5 5.1-5.3" fill="none" stroke="#101418" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '</svg></span>';
+}
+
+function initSlidingTabs() {
+  document.querySelectorAll(".stage-tabs").forEach((nav) => {
+    const bar = document.createElement("span");
+    bar.className = "stage-tab-indicator";
+    bar.setAttribute("aria-hidden", "true");
+    let ready = false;
+
+    const update = () => {
+      const active = nav.querySelector(".stage-tab.is-active");
+      if (bar.parentNode !== nav) nav.appendChild(bar);
+      if (!active || !active.offsetWidth) {
+        nav.classList.remove("has-sliding-indicator");
+        bar.style.opacity = "0";
+        ready = false;
+        return;
+      }
+      if (!ready) bar.style.transition = "none";
+      bar.style.setProperty("--tab-x", active.offsetLeft + "px");
+      bar.style.setProperty("--tab-y", (active.offsetTop + active.offsetHeight - 2) + "px");
+      bar.style.width = active.offsetWidth + "px";
+      bar.style.opacity = "1";
+      nav.classList.add("has-sliding-indicator");
+      if (!ready) {
+        void bar.offsetWidth;
+        bar.style.transition = "";
+        ready = true;
+      }
+    };
+
+    new MutationObserver((records) => {
+      const relevant = records.some((r) => {
+        if (r.type === "attributes") return r.target !== nav && r.target !== bar;
+        return [...r.addedNodes, ...r.removedNodes].some((n) => n !== bar);
+      });
+      if (relevant) update();
+    }).observe(nav, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+
+    if ("ResizeObserver" in window) new ResizeObserver(update).observe(nav);
+    window.addEventListener("resize", update);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
+    update();
+  });
+}
+
 export function initRainAmbiance(initialMood = "calm") {
   setMood(initialMood);
   if (rainInited || typeof document === "undefined") return;
+  if (document.body.classList.contains("stage-page")) initSlidingTabs();
   rainInited = true;
 
   const wrap = document.createElement("div");

@@ -1,5 +1,5 @@
 /* 阶段四 · 长期战略评估 自研暗色交互工作台 */
-import { initRainAmbiance, setMood } from "/stages-fx.js?v=20261229f";
+import { initRainAmbiance, setMood, choiceCheck } from "/stages-fx.js?v=20261229g";
 const API = "/api/station/stage4";
 let CFG = null;
 let ST = null;
@@ -52,8 +52,8 @@ function renderFanChartInner() {
   minV -= pad;
   maxV += pad;
 
-  const W = 500, H = 204;
-  const padL = 44, padR = 64, padT = 18, padB = 30;
+  const W = 520, H = 276;
+  const padL = 52, padR = 100, padT = 22, padB = 36;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
 
@@ -75,12 +75,12 @@ function renderFanChartInner() {
   const ticks = [maxV - pad * 0.6, (maxV + minV) / 2, minV + pad * 0.6];
   const gridSvg = ticks.map((v) => {
     const y = yAt(v);
-    return '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>'
-      + '<text x="' + (padL - 8) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" fill="#8899a6" font-size="10.5" font-family="var(--font-mono)">' + v.toFixed(0) + '</text>';
+    return '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>'
+      + '<text x="' + (padL - 8) + '" y="' + (y + 4.5).toFixed(1) + '" text-anchor="end" fill="#c8d4dc" font-size="14" font-family="var(--font-mono)">' + v.toFixed(0) + '</text>';
   }).join("");
 
   const xLabels = ["期初 Y0", "第 1 年", "第 2 年", "第 3 年"].map((lbl, i) =>
-    '<text x="' + xAt(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" fill="#9fb0bd" font-size="11">' + lbl + '</text>'
+    '<text x="' + xAt(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" fill="#d0dbe1" font-size="14">' + lbl + '</text>'
   ).join("");
 
   const breachZone = (lowBreach || expBreach)
@@ -93,12 +93,35 @@ function renderFanChartInner() {
       ? '<div class="fanchart-alert is-warn"><span>风险提示：悲观路径（' + c.low + ' 万）触及止损警戒线（' + STOP_LOSS + ' 万）</span><span>注意下行缓冲</span></div>'
       : '<div class="fanchart-alert is-safe"><span>安全垫充足：悲观路径（' + c.low + ' 万）仍高于止损线（' + STOP_LOSS + ' 万）</span><span>抗风险稳健</span></div>');
 
+  const endLabels = [
+    { anchor: slY, text: "止损 " + STOP_LOSS + "万", color: "#ffaaa3", weight: 600 },
+    { anchor: yAt(c.high), text: "高 " + c.high, color: "#96efd0", weight: 500 },
+    { anchor: yAt(c.exp), text: "期 " + c.exp, color: expCol, weight: 700 },
+    { anchor: yAt(c.low), text: "低 " + c.low, color: lowBreach ? "#ffaaa3" : "#b0d5fa", weight: 500 },
+  ].map((l) => ({ ...l, y: l.anchor })).sort((p, q) => p.y - q.y);
+
+  const labelGap = 21;
+  for (let i = 0; i < endLabels.length; i++) {
+    endLabels[i].y = Math.max(endLabels[i].y, i === 0 ? padT : endLabels[i - 1].y + labelGap);
+  }
+  for (let i = endLabels.length - 1; i >= 0; i--) {
+    endLabels[i].y = Math.min(endLabels[i].y, i === endLabels.length - 1 ? H - padB : endLabels[i + 1].y - labelGap);
+  }
+  const endLabelsSvg = endLabels.map((l) =>
+    (Math.abs(l.y - l.anchor) > 2
+      ? '<path d="M ' + (W - padR + 1) + ' ' + l.anchor.toFixed(1) + ' L ' + (W - padR + 6) + ' ' + l.y.toFixed(1) + '" fill="none" stroke="' + l.color + '" stroke-opacity="0.65" stroke-width="1"/>'
+      : "")
+    + '<text x="' + (W - padR + 8) + '" y="' + (l.y + 4.5).toFixed(1) + '" fill="' + l.color + '" font-size="14" font-weight="' + l.weight + '" style="font-variant-numeric:tabular-nums">' + esc(l.text) + '</text>'
+  ).join("");
+
+  const hoverData = { W, H, padL, padR, padT, padB, lowPts, expPts, highPts, minV, maxV, stop: STOP_LOSS, expCol };
+
   return '<div class="fanchart-wrap ' + ((lowBreach || expBreach) ? "is-breach" : "") + '">'
     + '<div class="fanchart-bar">'
     + '<span><strong>3 年现金流置信带（万元）</strong> · 悲观 ' + c.low + ' / 期望 ' + c.exp + ' / 乐观 ' + c.high + '</span>'
     + '<label class="stoploss-ctrl"><span>CRO 止损线</span><input type="number" id="s4-stoploss-input" step="1" value="' + STOP_LOSS + '" aria-label="CRO 止损警戒线（万元）"><span>万</span></label>'
     + '</div>'
-    + '<svg class="fanchart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="三年现金流置信带折线图">'
+    + '<div class="fanchart-plot"><svg class="fanchart-svg" tabindex="0" data-chart="' + esc(JSON.stringify(hoverData)) + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="三年现金流置信带折线图">'
     + '<defs><linearGradient id="fanFill" x1="0" y1="0" x2="0" y2="1">'
     + '<stop offset="0%" stop-color="' + (expBreach ? "#f06d6d" : "#4fd1a5") + '" stop-opacity="0.28"/>'
     + '<stop offset="100%" stop-color="' + (expBreach ? "#f06d6d" : "#4fd1a5") + '" stop-opacity="0.06"/>'
@@ -109,14 +132,18 @@ function renderFanChartInner() {
     + '<path d="' + pathOf(highPts) + '" fill="none" stroke="rgba(111,227,186,0.52)" stroke-width="1.5" stroke-dasharray="4 3"/>'
     + '<path d="' + pathOf(lowPts) + '" fill="none" stroke="' + (lowBreach ? "rgba(240,109,109,0.75)" : "rgba(122,184,245,0.55)") + '" stroke-width="1.5" stroke-dasharray="4 3"/>'
     + '<line x1="' + padL + '" y1="' + slY.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + slY.toFixed(1) + '" stroke="#f06d6d" stroke-width="1.7" stroke-dasharray="6 4"/>'
-    + '<text x="' + (W - padR + 5) + '" y="' + (slY + 3.5).toFixed(1) + '" fill="#f8a49e" font-size="10.5" font-weight="600">止损 ' + STOP_LOSS + '万</text>'
     + '<path d="' + pathOf(expPts) + '" fill="none" stroke="' + expCol + '" stroke-width="2.6" stroke-linecap="round"/>'
     + expPts.map((v, i) => '<circle cx="' + xAt(i).toFixed(1) + '" cy="' + yAt(v).toFixed(1) + '" r="' + (i === 3 ? 4.5 : 3) + '" fill="' + expCol + '" stroke="#0b1016" stroke-width="1.5"/>').join("")
-    + '<text x="' + (W - padR + 5) + '" y="' + (yAt(c.high) + 3.5).toFixed(1) + '" fill="#8be8c7" font-size="10.5">高 ' + c.high + '</text>'
-    + '<text x="' + (W - padR + 5) + '" y="' + (yAt(c.exp) + 3.5).toFixed(1) + '" fill="' + expCol + '" font-size="11" font-weight="700">期 ' + c.exp + '</text>'
-    + '<text x="' + (W - padR + 5) + '" y="' + (yAt(c.low) + 3.5).toFixed(1) + '" fill="' + (lowBreach ? "#f8a49e" : "#9dc8f5") + '" font-size="10.5">低 ' + c.low + '</text>'
+    + endLabelsSvg
     + xLabels
+    + '<g class="fanchart-hover" visibility="hidden" pointer-events="none">'
+    + '<line class="fanchart-crosshair" x1="0" x2="0" y1="' + padT + '" y2="' + (H - padB) + '" stroke="#e5edf2" stroke-opacity="0.7" stroke-width="1" stroke-dasharray="3 3"/>'
+    + '<circle class="fh-high" r="3.8" fill="#96efd0" stroke="#0b1016" stroke-width="1.5"/>'
+    + '<circle class="fh-low" r="3.8" fill="#b0d5fa" stroke="#0b1016" stroke-width="1.5"/>'
+    + '<circle class="fh-exp" r="4.8" fill="' + expCol + '" stroke="#0b1016" stroke-width="1.5"/>'
+    + '</g>'
     + '</svg>'
+    + '<div class="fanchart-tooltip" role="tooltip" hidden></div></div>'
     + alertHtml
     + '</div>';
 }
@@ -133,7 +160,91 @@ function updateLiveFanChart() {
   syncMood();
 }
 
+function bindFanChartHover() {
+  const svg = document.querySelector("#s4-fanchart-host .fanchart-svg");
+  if (!svg || !svg.dataset.chart) return;
+  const d = JSON.parse(svg.dataset.chart);
+  const plot = svg.parentElement;
+  const tip = plot.querySelector(".fanchart-tooltip");
+  const hover = svg.querySelector(".fanchart-hover");
+  const cross = svg.querySelector(".fanchart-crosshair");
+  let current = 0;
+
+  const fmt = (v) => Number(v).toFixed(2).replace(/\.?0+$/, "") || "0";
+  const signed = (v) => (v > 0 ? "+" : "") + fmt(v);
+  const gapText = (v) => {
+    const diff = Number((v - d.stop).toFixed(2));
+    const cls = diff < 0 ? "is-bad" : "is-good";
+    return '<b class="' + cls + '">' + signed(diff) + ' 万</b>';
+  };
+  const yAt = (v) => d.padT + ((d.maxV - v) / (d.maxV - d.minV)) * (d.H - d.padT - d.padB);
+
+  const show = (i) => {
+    current = i;
+    const x = d.padL + (i / 3) * (d.W - d.padL - d.padR);
+    cross.setAttribute("x1", x.toFixed(1));
+    cross.setAttribute("x2", x.toFixed(1));
+    [["fh-high", d.highPts], ["fh-low", d.lowPts], ["fh-exp", d.expPts]].forEach(([cls, pts]) => {
+      const dot = hover.querySelector("." + cls);
+      dot.setAttribute("cx", String(x.toFixed(1)));
+      dot.setAttribute("cy", String(yAt(pts[i]).toFixed(1)));
+    });
+    hover.setAttribute("visibility", "visible");
+
+    const years = ["期初 Y0", "第 1 年", "第 2 年", "第 3 年"];
+    const low = d.lowPts[i], exp = d.expPts[i], high = d.highPts[i];
+    tip.innerHTML = '<div class="fht-title">' + years[i] + '</div>'
+      + '<div><span>高值</span><b>' + fmt(high) + ' 万</b></div>'
+      + '<div><span>期望</span><b>' + fmt(exp) + ' 万</b></div>'
+      + '<div><span>低值</span><b>' + fmt(low) + ' 万</b></div>'
+      + '<div class="fht-sep"><span>CRO 止损线</span><b>' + esc(d.stop) + ' 万</b></div>'
+      + '<div><span>期望距止损</span>' + gapText(exp) + '</div>'
+      + '<div><span>低值距止损</span>' + gapText(low) + '</div>';
+    tip.hidden = false;
+
+    const matrix = svg.getScreenCTM();
+    if (!matrix) return;
+    const pr = plot.getBoundingClientRect();
+    const px = matrix.a * x + matrix.c * yAt(exp) + matrix.e - pr.left;
+    const tw = tip.offsetWidth;
+    const th = tip.offsetHeight;
+    let left = i >= 2 ? px - tw - 12 : px + 12;
+    left = Math.max(4, Math.min(left, pr.width - tw - 4));
+    const top = Math.max(4, Math.min(8, pr.height - th - 4));
+    tip.style.left = left + "px";
+    tip.style.top = top + "px";
+  };
+  const hide = () => {
+    tip.hidden = true;
+    hover.setAttribute("visibility", "hidden");
+  };
+  const fromPointer = (ev) => {
+    const matrix = svg.getScreenCTM();
+    if (!matrix) return;
+    const pt = svg.createSVGPoint();
+    pt.x = ev.clientX;
+    pt.y = ev.clientY;
+    const loc = pt.matrixTransform(matrix.inverse());
+    const ratio = (loc.x - d.padL) / (d.W - d.padL - d.padR);
+    show(Math.max(0, Math.min(3, Math.round(ratio * 3))));
+  };
+  svg.addEventListener("pointermove", fromPointer);
+  svg.addEventListener("pointerdown", fromPointer);
+  svg.addEventListener("pointerleave", hide);
+  svg.addEventListener("focus", () => show(current));
+  svg.addEventListener("blur", hide);
+  svg.addEventListener("keydown", (ev) => {
+    if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
+      ev.preventDefault();
+      show(Math.max(0, Math.min(3, current + (ev.key === "ArrowRight" ? 1 : -1))));
+    } else if (ev.key === "Escape") {
+      hide();
+    }
+  });
+}
+
 function bindStopLossInput() {
+  bindFanChartHover();
   const sl = $("s4-stoploss-input");
   if (!sl) return;
   sl.addEventListener("change", () => {
@@ -241,7 +352,7 @@ function renderSetup() {
   const scCards = Object.entries(CFG.scenarios).map(([k, s]) => {
     const sel = ST.scenario === k;
     return `<button type="button" class="choice-card ${sel ? "is-selected" : ""}" data-pick-sc="${esc(k)}">
-      <div class="choice-title"><span>${esc(k)}情景</span><span class="s-tag s-tag-accent">收入×${s.rev_mult} · 成本×${s.cost_mult}</span></div>
+      <div class="choice-title"><span class="choice-title-main"><span>${esc(k)}情景</span>${choiceCheck(sel)}</span><span class="s-tag s-tag-accent">收入×${s.rev_mult} · 成本×${s.cost_mult}</span></div>
       <div class="choice-desc">${esc(s.event)}</div>
       <div class="kpi-sub" style="margin-top:8px;color:var(--stage-ring)">${esc(s.hint)}</div>
     </button>`;
