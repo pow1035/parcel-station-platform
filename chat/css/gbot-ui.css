@@ -1,0 +1,293 @@
+/* gbot-ui lane 局部样式。菜单类名沿用上游 baby-grok-bot-context-menu（portal 定位
+ * 依赖最近的 .baby-grok-bot 祖先约定与上游一致）；行/头像用 gbot-* 前缀，
+ * 全部映射到本仓库全局令牌（附旧令牌与数值回退，兼容桌面端）。 */
+
+.gbot-menu-anchor {
+  display: none;
+}
+
+/* ————— 会话行（对应上游 baby-grok-bot-conversation-row 结构） ————— */
+
+.baby-grok-bot-conversation-row {
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.baby-grok-bot-conversation-row:focus-visible {
+  outline: 2px solid var(--color-primary, var(--brand, var(--accent)));
+  outline-offset: -2px;
+}
+
+.gbot-conversation-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  width: 100%;
+  min-height: var(--tap-min, 44px);
+  text-align: left;
+  border: 0;
+  background: transparent;
+  border-radius: var(--radius-md, 12px);
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  color: var(--ink-primary, var(--color-text, var(--text)));
+  transition:
+    background-color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    transform var(--dur-press, 120ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+@media (hover: hover) and (pointer: fine) {
+  .gbot-conversation-row:hover {
+    background: var(--signal-primary-soft, var(--color-primary-soft, var(--accent-soft, var(--selection))));
+  }
+}
+.gbot-conversation-row:active {
+  background: var(--signal-selection, var(--color-selection, var(--selection)));
+  transform: scale(0.985);
+}
+.gbot-conversation-row[data-active] {
+  background: var(--signal-primary-soft, var(--color-primary-soft, var(--accent-soft, var(--selection))));
+}
+.gbot-conversation-row.hub-bot-row {
+  min-height: 54px;
+  padding: 6px var(--space-2, 8px);
+  border-radius: var(--radius-md, 12px);
+  line-height: 1.4;
+}
+.gbot-conversation-row__avatar {
+  flex: none;
+  display: inline-flex;
+}
+.gbot-conversation-row__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.gbot-conversation-row__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.gbot-conversation-row__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-md, .9375rem);
+  font-weight: var(--weight-semibold, 600);
+}
+.gbot-conversation-row__time {
+  flex: none;
+  font-size: var(--text-xs, .75rem);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--color-text-muted, var(--muted));
+}
+.gbot-conversation-row__preview {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-xs, .75rem);
+  color: var(--color-text-muted, var(--muted));
+}
+.gbot-conversation-row__unread-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full, 999px);
+  background: var(--color-primary, var(--brand, var(--accent)));
+}
+
+/* ————— 上下文菜单（上游 baby-grok-bot-context-menu 结构，映射全局令牌） ————— */
+
+.baby-grok-bot-context-menu {
+  position: fixed;
+  z-index: var(--z-dialog, 300);
+  width: max-content;
+  min-width: 200px;
+  max-width: min(280px, calc(100vw - var(--space-4, 16px)));
+  padding: var(--space-1, 4px);
+  border: 1px solid var(--border-subtle, var(--color-line, var(--line)));
+  border-radius: var(--radius-md, 12px);
+  background: var(--surface-overlay, var(--color-surface-2, var(--surface-elevated, var(--surface))));
+  color: var(--ink-primary, var(--color-text, var(--text)));
+  box-shadow: var(--shadow-popover);
+  opacity: 0;
+  transform: translateY(-3px) scale(0.97);
+  transform-origin: top left;
+  pointer-events: none;
+}
+.baby-grok-bot-context-menu[data-ready] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition: opacity var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(.22, 1, .36, 1)),
+    transform var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(.22, 1, .36, 1));
+}
+.baby-grok-bot-context-menu__label {
+  padding: var(--space-1, 4px) var(--space-2, 8px) 6px;
+  color: var(--color-text-muted, var(--muted));
+  font-size: var(--text-xs, .75rem);
+  line-height: 1.3;
+  font-weight: var(--weight-semibold, 600);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.baby-grok-bot-context-menu__item {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 36px;
+  align-items: center;
+  gap: var(--space-3, 12px);
+  border: 0;
+  border-radius: var(--radius-sm, 8px);
+  padding: 6px var(--space-2, 8px);
+  background: transparent;
+  color: var(--color-text, var(--text));
+  font-size: var(--text-sm, .8125rem);
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(.22, 1, .36, 1));
+}
+.baby-grok-bot-context-menu__item::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100%, var(--tap-min, 44px));
+  height: max(100%, var(--tap-min, 44px));
+}
+@media (pointer: coarse) {
+  .baby-grok-bot-context-menu__item {
+    min-height: var(--tap-min, 44px);
+    font-size: var(--text-md, .9375rem);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .baby-grok-bot-context-menu__item:hover:not(:disabled) {
+    background: var(--signal-primary-soft, var(--color-primary-soft, var(--accent-soft, var(--selection))));
+  }
+}
+.baby-grok-bot-context-menu__item:active:not(:disabled) {
+  background: var(--signal-selection, var(--color-selection, var(--selection)));
+}
+.baby-grok-bot-context-menu__item:focus-visible {
+  outline: 2px solid var(--signal-primary, var(--color-primary, var(--brand, var(--accent))));
+  outline-offset: -2px;
+  background: var(--signal-primary-soft, var(--color-primary-soft, var(--accent-soft, var(--selection))));
+}
+.baby-grok-bot-context-menu__item:disabled {
+  color: var(--ink-secondary, var(--color-text-muted, var(--muted)));
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+.baby-grok-bot-context-menu__item--danger,
+.baby-grok-bot-context-menu__item[data-danger] {
+  color: var(--state-danger, var(--color-danger, var(--danger)));
+}
+@media (hover: hover) and (pointer: fine) {
+  .baby-grok-bot-context-menu__item--danger:hover:not(:disabled),
+  .baby-grok-bot-context-menu__item[data-danger]:hover:not(:disabled) {
+    background: var(--state-danger-soft, var(--danger-soft, color-mix(in srgb, var(--color-danger, var(--danger)) 12%, transparent)));
+  }
+}
+.baby-grok-bot-context-menu__item--danger:active:not(:disabled),
+.baby-grok-bot-context-menu__item[data-danger]:active:not(:disabled),
+.baby-grok-bot-context-menu__item--danger:focus-visible:not(:disabled),
+.baby-grok-bot-context-menu__item[data-danger]:focus-visible:not(:disabled) {
+  background: var(--danger-soft, color-mix(in srgb, var(--color-danger, var(--danger)) 12%, transparent));
+}
+.gbot-context-menu__item-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted, var(--muted));
+}
+.gbot-context-menu__item-icon svg {
+  width: 16px;
+  height: 16px;
+}
+.baby-grok-bot-context-menu__item--danger .gbot-context-menu__item-icon,
+.baby-grok-bot-context-menu__item[data-danger] .gbot-context-menu__item-icon {
+  color: inherit;
+}
+.gbot-context-menu__item-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ————— 群聊组合头像（对应上游 grok-bot-agent-avatar__group 位格） ————— */
+
+.gbot-group-avatar {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full, 999px);
+}
+.gbot-group-avatar__surface {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  /* 用户反馈：去掉群头像拼图整体灰底。 */
+  background: transparent;
+}
+.gbot-group-avatar__cell {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--radius-full, 999px);
+  /* 用户反馈：去掉每个成员位格的灰底/灰圈；成员 SVG 颜色不受影响。 */
+  background: transparent;
+}
+.gbot-group-avatar__surface[data-count='1'] .gbot-group-avatar__cell[data-slot='0'] { inset: 10%; }
+.gbot-group-avatar__surface[data-count='2'] .gbot-group-avatar__cell[data-slot='0'] { top: 5%; left: 5%; width: 58%; height: 58%; }
+.gbot-group-avatar__surface[data-count='2'] .gbot-group-avatar__cell[data-slot='1'] { right: 5%; bottom: 5%; width: 58%; height: 58%; }
+.gbot-group-avatar__surface[data-count='3'] .gbot-group-avatar__cell[data-slot='0'] { top: 3%; left: 24%; width: 52%; height: 52%; }
+.gbot-group-avatar__surface[data-count='3'] .gbot-group-avatar__cell[data-slot='1'] { bottom: 3%; left: 3%; width: 52%; height: 52%; }
+.gbot-group-avatar__surface[data-count='3'] .gbot-group-avatar__cell[data-slot='2'] { right: 3%; bottom: 3%; width: 52%; height: 52%; }
+.gbot-group-avatar__surface[data-count='4'] .gbot-group-avatar__cell { width: 48%; height: 48%; }
+.gbot-group-avatar__surface[data-count='4'] .gbot-group-avatar__cell[data-slot='0'] { top: 2%; left: 2%; }
+.gbot-group-avatar__surface[data-count='4'] .gbot-group-avatar__cell[data-slot='1'] { top: 2%; right: 2%; }
+.gbot-group-avatar__surface[data-count='4'] .gbot-group-avatar__cell[data-slot='2'] { bottom: 2%; left: 2%; }
+.gbot-group-avatar__surface[data-count='4'] .gbot-group-avatar__cell[data-slot='3'],
+.gbot-group-avatar__more { right: 2%; bottom: 2%; width: 48%; height: 48%; }
+.gbot-group-avatar__more {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full, 999px);
+  background: var(--signal-selection, var(--color-selection, var(--selection)));
+  color: var(--ink-primary, var(--color-text, var(--text)));
+  font-weight: var(--weight-semibold, 600);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gbot-conversation-row,
+  .baby-grok-bot-context-menu[data-ready],
+  .baby-grok-bot-context-menu__item {
+    transition: none;
+  }
+
+  .gbot-conversation-row:active {
+    transform: none;
+  }
+}

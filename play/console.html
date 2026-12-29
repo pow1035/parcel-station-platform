@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教师控制台 · 多智能体快递驿站平台</title>
+<link rel="icon" href="/tomato.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="./console.css">
+</head>
+<body data-tone="dark" data-page="console">
+
+<main class="console-wrap">
+  <div class="page-heading">
+    <div class="heading-main">
+      <div class="heading-kicker">Instructor Console</div>
+      <h1>教师控制台</h1>
+      <p class="heading-copy">控制每一轮经营的开启与截止；截止后按全班最高存活利润定基准统一结算，排名在此查看。</p>
+    </div>
+    <div class="console-auth" id="auth-state">正在核对权限…</div>
+  </div>
+
+  <!-- 轮次控制 -->
+  <section class="console-card" id="card-round">
+    <div class="card-title">轮次控制</div>
+    <div class="round-state" id="round-state">加载中…</div>
+    <div class="round-actions">
+      <button type="button" class="btn-solid" id="btn-open" disabled>开启本轮</button>
+      <button type="button" class="btn-ghost" id="btn-open-new" disabled>开启新一轮（轮号 +1）</button>
+      <button type="button" class="btn-ghost" id="btn-close" disabled>结束本轮（截止学生操作）</button>
+    </div>
+    <p class="console-note">开启控制后，截止期间学生无法执行新一期；查看与复盘不受影响。默认不启用控制，全班自由练习。</p>
+  </section>
+
+  <!-- 统一结算 -->
+  <section class="console-card" id="card-settle">
+    <div class="card-title">全班统一结算</div>
+    <div class="settle-info" id="settle-info">加载中…</div>
+    <div class="round-actions">
+      <button type="button" class="btn-solid" id="btn-settle" disabled>按基准带结算并生成排名</button>
+    </div>
+    <p class="console-note">基准带 B = min(18万, max(16万, 全班最高存活利润))；统一结算后每个成绩的利润分与综合分按同一线重算，先跑后跑一个标准。</p>
+  </section>
+
+  <!-- 排名榜 -->
+  <section class="console-card" id="card-ranking">
+    <div class="card-title">排名</div>
+    <div id="ranking-body" class="ranking-body">结算后在这里显示名次。</div>
+  </section>
+</main>
+
+<script src="./console.mjs" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+/* 关于页 · 编辑式排版（非卡片网格）
+   设计原则：用头像、字号层级、细分隔线与真实比例条建立视觉节奏；
+   不使用"五个等大边框卡片"这类无主次的 AI 默认版式。 */
+
+.fluid-canvas { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; background: #080b10; }
+/* 可读性压渐层：左侧压重、右侧让流体透出（文字在左半，避免全屏均质蒙版） */
+.about-veil {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(100deg, rgba(8, 11, 16, .80) 0%, rgba(8, 11, 16, .62) 46%, rgba(8, 11, 16, .26) 76%, rgba(8, 11, 16, .18) 100%),
+    linear-gradient(180deg, rgba(8, 11, 16, .45) 0%, transparent 28%, transparent 76%, rgba(8, 11, 16, .62) 100%);
+}
+
+.about-page {
+  position: relative; z-index: 2;
+  width: min(920px, 100% - 48px);
+  margin: 0 auto;
+  padding: clamp(120px, 16vh, 190px) 0 clamp(48px, 9vh, 90px);
+  color: var(--on-dark);
+}
+
+/* ---------- 开篇 ---------- */
+.about-hero { max-width: 100%; }
+.about-kicker {
+  font-family: var(--font-mono); font-size: .72rem; letter-spacing: .32em;
+  text-transform: uppercase; color: var(--on-dark-faint); margin-bottom: 26px;
+}
+.about-hero h1 {
+  max-width: 18ch;
+  font-size: clamp(2.1rem, 4.6vw, 3rem); font-weight: 600;
+  letter-spacing: .03em; line-height: 1.32; margin-bottom: 26px;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, .5);
+}
+.hero-lead {
+  max-width: 46ch;
+  font-size: clamp(.98rem, 1.9vw, 1.06rem); line-height: 2;
+  color: var(--on-dark-soft); margin-bottom: 44px;
+}
+/* 元信息：三列等分，只用竖分隔线与字号建立结构，不留空底色块 */
+.hero-meta {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0; margin: 0; max-width: 760px;
+  border-top: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-dark);
+}
+.hero-meta > div { padding: 18px 20px 18px 0; }
+.hero-meta > div + div { padding-left: 20px; border-left: 1px solid var(--line-dark); }
+.hero-meta dt {
+  font-family: var(--font-mono); font-size: .62rem; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--on-dark-faint); margin-bottom: 8px;
+}
+.hero-meta dd { margin: 0; font-size: .84rem; line-height: 1.65; color: var(--on-dark-soft); }
+
+/* ---------- 区块通用 ---------- */
+.about-block { margin-top: clamp(4rem, 11vh, 7rem); }
+.block-head { margin-bottom: 18px; }
+.block-kicker {
+  font-family: var(--font-mono); font-size: .62rem; letter-spacing: .28em;
+  text-transform: uppercase; color: var(--coral); opacity: .9; margin-bottom: 12px;
+}
+.block-head h2 {
+  font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 550;
+  letter-spacing: .02em; line-height: 1.4; max-width: 30ch;
+}
+.block-lead {
+  max-width: 56ch; font-size: .92rem; line-height: 1.95;
+  color: var(--on-dark-faint); margin-bottom: 40px;
+}
+
+/* ---------- 三方名册：头像 + 文本，靠分隔线分条 ---------- */
+.roster { list-style: none; margin: 0; padding: 0; }
+.roster-item {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 32px);
+  padding: 32px 0;
+  border-top: 1px solid var(--line-dark);
+  align-items: start;
+}
+.roster-item:last-of-type { border-bottom: 1px solid var(--line-dark); }
+.roster-avatar {
+  width: 96px; height: 96px; border-radius: 50%;
+  object-fit: cover; object-position: center 16%;
+  border: 1px solid rgba(255, 255, 255, .2);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .42);
+  background: rgba(255, 255, 255, .05);
+}
+.roster-body { min-width: 0; }
+.roster-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.roster-head h3 { font-size: 1.18rem; font-weight: 600; letter-spacing: .02em; }
+.roster-role {
+  font-family: var(--font-mono); font-size: .6rem; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--on-dark-faint);
+  padding: 2px 8px; border: 1px solid var(--line-dark); border-radius: 999px;
+}
+.roster-body p { font-size: .88rem; line-height: 1.95; color: var(--on-dark-soft); max-width: 60ch; }
+/* 信息不对称：这是课程的核心教学点，用左侧细线弱化标注而非再加一个框 */
+.roster-blind {
+  margin-top: 12px; padding-left: 14px;
+  border-left: 2px solid rgba(255, 255, 255, .16);
+  color: var(--on-dark-faint) !important; font-size: .82rem !important;
+}
+
+/* ---------- AI 两位：并列但不与三方同权重 ---------- */
+.ai-pair {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: clamp(20px, 3vw, 36px);
+  margin-top: 40px; padding-top: 30px;
+  border-top: 1px solid var(--line-dark);
+}
+.ai-item { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: start; }
+.ai-avatar {
+  width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: center 16%;
+  border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .05);
+}
+/* 裁判没有立绘，用一个字符标记保持栏宽一致 */
+.ai-mark {
+  width: 56px; height: 56px; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid var(--line-dark);
+  background: rgba(255, 255, 255, .05);
+  font-family: var(--font-serif); font-size: 1.4rem; color: var(--coral); opacity: .9;
+}
+.ai-item h3 { font-size: 1rem; font-weight: 600; }
+.ai-item p { margin-top: 8px; font-size: .82rem; line-height: 1.85; color: var(--on-dark-faint); }
+
+/* ---------- 评分：比例条让权重差异直接可见 ---------- */
+.score-split { margin: 0 0 34px; }
+.split-bar {
+  display: flex; height: 54px;
+  border: 1px solid var(--line-dark); border-radius: 4px; overflow: hidden;
+}
+.split-seg {
+  flex: 0 0 calc(var(--w) * 1%);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: .76rem; letter-spacing: .1em;
+}
+.split-seg b { font-weight: 600; }
+.split-profit { background: rgba(255, 255, 255, .13); color: var(--on-dark); }
+.split-subject { background: rgba(168, 95, 71, .3); color: #ffd9c9; border-left: 1px solid var(--line-dark); }
+
+.score-detail {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: clamp(30px, 5vw, 64px);
+}
+.score-col h3 {
+  font-size: .78rem; font-weight: 600; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--on-dark-faint);
+  margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--line-dark);
+}
+/* 权重列表：名称 + 真实比例的横条 + 数值 */
+.weight-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.weight-list li { display: grid; grid-template-columns: 5.6em 1fr 2em; align-items: center; gap: 12px; }
+.w-name { font-size: .84rem; color: var(--on-dark-soft); }
+.w-bar {
+  height: 6px; border-radius: 3px;
+  background: linear-gradient(90deg, #a85f47 calc(var(--w) * 4%), rgba(255, 255, 255, .08) calc(var(--w) * 4%));
+}
+.w-val { font-family: var(--font-mono); font-size: .8rem; color: var(--on-dark); text-align: right; }
+
+.note-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.note-list li { font-size: .84rem; line-height: 1.9; color: var(--on-dark-faint); padding-left: 14px; border-left: 2px solid rgba(255, 255, 255, .12); }
+.note-list strong { color: var(--on-dark); font-weight: 600; }
+
+body[data-tone="dark"] .page-footer { color: var(--on-dark-faint); }
+
+/* 窄屏：头像缩小、名册改单列堆叠 */
+@media (max-width: 560px) {
+  .roster-item { grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 26px 0; }
+  .roster-avatar { width: 64px; height: 64px; }
+  .roster-head { flex-wrap: wrap; gap: 8px; }
+  .ai-pair { grid-template-columns: minmax(0, 1fr); }
+  .split-bar { height: 46px; }
+  .split-seg { font-size: .68rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fluid-canvas { display: none; }
+  .about-page { background: linear-gradient(180deg, #080b10 0%, #0d1118 100%); min-height: 100svh; }
+}

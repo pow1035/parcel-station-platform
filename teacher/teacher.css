@@ -1,0 +1,90 @@
+/* 教师端 · 实训控制台样式（骨架暗色基调，与 play 页一致） */
+
+.status-bar {
+  position: sticky; top: 0; z-index: 30;
+  background: rgba(16, 22, 23, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+}
+.status-row {
+  display: flex; align-items: center; gap: 16px;
+  max-width: 1080px; margin: 0 auto; padding: 12px 20px;
+}
+.st-title { font-weight: 700; letter-spacing: 0.02em; }
+.st-round { color: rgba(243, 248, 249, 0.7); font-size: 13px; }
+.st-who { color: rgba(243, 248, 249, 0.6); font-size: 13px; }
+.st-spacer { flex: 1; }
+
+.run-badge {
+  font-size: 12px; padding: 3px 10px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16); color: rgba(243, 248, 249, 0.8);
+}
+.run-badge[data-state="active"] { color: #6fe3a5; border-color: rgba(111, 227, 165, 0.5); }
+.run-badge[data-state="closed"] { color: #f2b45c; border-color: rgba(242, 180, 92, 0.5); }
+.run-badge[data-state="waiting"] { color: #7fb2ff; border-color: rgba(127, 178, 255, 0.5); }
+
+.teacher-main {
+  max-width: 1080px; margin: 0 auto; padding: 26px 20px 60px;
+  display: grid; gap: 20px;
+}
+.ops-card, .roster-card {
+  background: rgba(22, 29, 31, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px; padding: 20px 22px;
+}
+.ops-head h2 { margin: 0 0 4px; font-size: 17px; }
+.ops-note { margin: 0 0 14px; color: rgba(243, 248, 249, 0.55); font-size: 13px; }
+.ops-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.ops-state-note { margin: 14px 0 0; color: rgba(243, 248, 249, 0.75); font-size: 13px; min-height: 18px; }
+
+.btn-solid {
+  background: #2f6f4f; color: #f3f8f9; border: none; border-radius: 9px;
+  padding: 9px 18px; font-size: 14px; cursor: pointer;
+}
+.btn-solid:hover { filter: brightness(1.1); }
+.btn-solid:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-solid.danger { background: #8c3b32; }
+.btn-ghost {
+  display: inline-block;
+  background: transparent; color: rgba(243, 248, 249, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 9px;
+  padding: 8px 16px; font-size: 14px; cursor: pointer; text-decoration: none;
+}
+.btn-ghost:hover { border-color: rgba(255, 255, 255, 0.45); }
+.btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.table-wrap { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.data-table th {
+  text-align: left; color: rgba(243, 248, 249, 0.55); font-weight: 600;
+  padding: 8px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.data-table td { padding: 8px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+.data-table td[data-tone="ok"] { color: #6fe3a5; }
+.data-table td[data-tone="bad"] { color: #ff9d8f; }
+.data-table td[data-tone="run"] { color: #7fb2ff; }
+.cell-empty { color: rgba(243, 248, 249, 0.45); text-align: center; padding: 18px 0; }
+
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(8, 12, 13, 0.7);
+  display: grid; place-items: center;
+}
+.modal {
+  width: min(480px, calc(100vw - 40px));
+  background: #161d1f; border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px; padding: 22px 24px;
+}
+.modal h2 { margin: 0 0 10px; font-size: 16px; }
+.modal p { margin: 0 0 16px; color: rgba(243, 248, 249, 0.75); font-size: 13.5px; line-height: 1.6; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.unfinished-box { margin: 0 0 16px; }
+.uf-title { color: #ff9d8f; font-size: 13px; margin: 0 0 8px; }
+.unfinished-box ul { margin: 0; padding-left: 18px; color: rgba(243, 248, 249, 0.8); font-size: 13px; }
+.unfinished-box li { margin: 3px 0; }
+
+@media (max-width: 640px) {
+  .status-row { flex-wrap: wrap; gap: 8px; }
+  .ops-actions { flex-direction: column; align-items: stretch; }
+  .ops-actions .btn-solid, .ops-actions .btn-ghost { text-align: center; }
+}

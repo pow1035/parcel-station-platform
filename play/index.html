@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>剧情 · 多智能体快递驿站平台</title>
+<link rel="icon" href="/tomato.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="./play.css">
+<link rel="stylesheet" href="./story.css">
+</head>
+<body data-tone="dark" data-page="play">
+
+<!-- 整轮闸门覆盖层：waiting / closed 时锁定整页（2 秒轮询驱动） -->
+<section id="run-gate" class="run-gate" hidden>
+  <div class="run-gate-box">
+    <p class="rg-kicker">实训控制</p>
+    <p id="run-gate-text" class="rg-text">等待老师开始本轮实训</p>
+    <p class="rg-note">页面每 2 秒自动同步课堂状态，无需刷新。</p>
+  </div>
+</section>
+
+<!-- 开局引导屏（started:false） -->
+<section id="brief-screen" class="brief-screen" hidden>
+  <div class="page-heading">
+    <div class="heading-main">
+      <div class="heading-kicker">Monthly Simulation</div>
+      <h1>月度运营仿真</h1>
+      <p class="heading-copy">七章经营一家校园驿站：定价、人员、设备、广告与保管费全部由你拍板。
+        快递商、学生、后勤三个 Agent 会在你决策前后各自表态、提条件、给情报，
+        目标是走完全部 7 期，收支平衡且口碑不崩。</p>
+    </div>
+  </div>
+  <div class="brief-body">
+    <!-- 三方 Agent 亮相：他们是这一局的对手盘，不是旁白 -->
+    <div class="cast-intro" aria-label="本局三方 Agent">
+      <article class="cast-card" data-role="courier">
+        <img src="/images/avatar_courier.webp" alt="" loading="lazy">
+        <div class="cast-card-body">
+          <h3>王经理 <small>快递商</small></h3>
+          <p>只看结算价和单件利润。压得太狠，他会撤网点。</p>
+        </div>
+      </article>
+      <article class="cast-card" data-role="student">
+        <img src="/images/avatar_student.webp" alt="" loading="lazy">
+        <div class="cast-card-body">
+          <h3>学生群体 <small>需求侧</small></h3>
+          <p>在意保管费、广告和排队。口碑崩了会集体换代收点。</p>
+        </div>
+      </article>
+      <article class="cast-card" data-role="logistics">
+        <img src="/images/avatar_logistics.webp" alt="" loading="lazy">
+        <div class="cast-card-body">
+          <h3>后勤管理处 <small>监管方</small></h3>
+          <p>盯着累计投诉。50 预警、100 约谈、140 清退。</p>
+        </div>
+      </article>
+    </div>
+
+    <ul class="brief-points">
+      <li><span class="pt-k">经营周期</span><span class="pt-v">第 1 到第 7 期独立完成，前 6 期练习不评分，第 7 期出综合分</span></li>
+      <li><span class="pt-k">出局线</span><span class="pt-v">累计投诉、满意度连续低位、连续亏损，任一命中即出局</span></li>
+      <li><span class="pt-k">评分构成</span><span class="pt-v">利润 50% 加主观评价 50%，出局综合分记 0；终期分与排名由教师统一公布</span></li>
+      <li><span class="pt-k">开始前</span><span class="pt-v">建议先读右上角「速查手册」的出局线与档位表</span></li>
+    </ul>
+    <div class="brief-actions">
+      <button id="btn-start" class="btn-solid" type="button">进入第 1 期</button>
+      <button id="btn-brief-manual" class="btn-ghost" type="button">速查手册</button>
+    </div>
+  </div>
+</section>
+
+<!-- 经营主界面 -->
+<div id="game-root" hidden>
+  <!-- 全站横幅（LLM 不可用提示一次，可关闭） -->
+  <div id="llm-banner" class="llm-banner" hidden>
+    <span>尚未接入模型：章节剧情与三方 Agent 需要你自己的模型来生成。<a href="/models/">去接入模型</a><button id="llm-banner-close" type="button" aria-label="关闭提示">关闭</button></span>
+  </div>
+
+  <!-- 顶部状态条 -->
+  <header class="status-bar" aria-label="经营状态">
+    <div class="status-row">
+      <span class="st-period">第 <b id="st-period">-</b>/<span id="st-total">7</span> 章</span>
+      <span class="st-item">满意度 <b id="st-sat">-</b></span>
+      <span class="st-item">累计投诉 <b id="st-complaint">-</b> 起</span>
+      <span class="st-item">累计利润 <b id="st-profit">-</b> 元</span>
+      <span id="st-badge" class="st-badge" data-state="normal">正常</span>
+      <span id="st-llm" class="st-llm"><i class="dot" aria-hidden="true"></i><span id="st-llm-text">状态检测中</span></span>
+      <span class="st-spacer"></span>
+      <span class="st-round" id="st-round"></span>
+      <button id="btn-manual" class="btn-ghost sm" type="button">速查手册</button>
+    </div>
+  </header>
+
+  <!-- 章节地图 -->
+  <nav id="chapter-map" class="chapter-map" aria-label="章节进度"></nav>
+
+  <!-- 经营体征：三块可视化仪表（满意度环 / 投诉刻度 / 利润折线） -->
+  <section class="vitals" aria-label="经营体征">
+    <div class="vital vital-sat">
+      <svg class="ring" viewBox="0 0 40 40" aria-hidden="true">
+        <circle class="ring-bg" cx="20" cy="20" r="16"></circle>
+        <circle class="ring-fg" id="vital-sat-arc" cx="20" cy="20" r="16"></circle>
+      </svg>
+      <div class="vital-body">
+        <span class="vital-k">满意度</span>
+        <b class="vital-v" id="vital-sat">-</b>
+      </div>
+    </div>
+
+    <div class="vital vital-complaint">
+      <div class="vital-body">
+        <span class="vital-k">累计投诉 <b id="vital-complaint-v">-</b> 起</span>
+        <div class="meter" role="img" aria-label="累计投诉相对监管三线的位置">
+          <i class="meter-fill" id="vital-complaint-bar"></i>
+          <span class="meter-mk mk-warn"><em>预警</em></span>
+          <span class="meter-mk mk-meet"><em>约谈</em></span>
+          <span class="meter-mk mk-exit"><em>清退</em></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="vital vital-profit">
+      <div class="vital-body">
+        <span class="vital-k">累计利润</span>
+        <b class="vital-v" id="vital-profit">-</b>
+      </div>
+      <svg class="spark" id="vital-spark" viewBox="0 0 132 36" preserveAspectRatio="none" aria-hidden="true"></svg>
+    </div>
+  </section>
+
+  <!-- 剧情层（叙事交互） -->
+  <section class="story-layer" aria-label="章节叙事">
+    <div id="scene-block" class="story-card story-scene"></div>
+    <div class="story-grid">
+      <div id="briefing-block" class="story-card"></div>
+      <div id="rel-block" class="story-card story-side"></div>
+    </div>
+    <div id="offer-block" class="story-card"></div>
+    <div id="incident-block" class="story-card"></div>
+    <div id="interview-block" class="story-card"></div>
+    <div class="story-grid">
+      <div id="ask-block" class="story-card"></div>
+      <div class="story-card story-side">
+        <div class="sec-label"><span class="sec-t">质询记录</span><span class="sec-note">情报方向可靠，精度有限</span></div>
+        <div id="ask-log" class="ask-log"><p class="ask-empty">还没有质询记录。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 剧情流滚动区（结算记录） -->
+  <main id="feed" class="feed" aria-label="结算记录"></main>
+  </div>
+
+  <!-- 终期评分屏（game-root 外：closed 公布视图不被 game-root[hidden] 连带隐藏） -->
+  <section id="final-screen" class="final-screen" hidden aria-label="终期评分"></section>
+
+  <!-- 行动台（底部粘性面板，三栏：矛盾 / 决策 / 保本推导） -->
+  <section id="action-panel" class="action-panel" aria-label="决策台">
+    <div class="action-inner">
+      <div class="action-head">
+        <span class="action-title">第 <b id="ap-period">-</b> 章 · 决策台</span>
+        <span class="action-hint">结算数字以剧情流为准，本期决策影响下一章口碑</span>
+      </div>
+      <div class="action-cols">
+        <!-- 左栏：本期待解矛盾 -->
+        <aside class="ap-col ap-conflict">
+          <div class="sec-label"><span class="sec-t">待解矛盾</span></div>
+          <p id="ap-conflict-text" class="ap-conflict-text">生成章首幕后，这里会列出你必须取舍的两件事。</p>
+        </aside>
+        <!-- 中栏：五维决策 -->
+        <div class="ap-col ap-controls">
+          <div class="action-controls">
+            <div class="ctl ctl-price">
+              <label for="ctl-price">结算单价 <b id="ctl-price-val">0.50</b> 元/件</label>
+              <input id="ctl-price" type="range" min="0.3" max="0.9" step="0.05" value="0.5" aria-describedby="price-line-note">
+              <div class="price-scale" aria-hidden="true"><span>0.30</span><span>0.50</span><span class="life">0.70 生死线</span><span>0.90</span></div>
+              <p id="price-line-note" class="ctl-note">0.70 元为快递商参与约束临界点，越过则渠道退出</p>
+              <p id="ctl-price-flow" class="ctl-flow"></p>
+            </div>
+            <fieldset class="ctl"><legend>保管费档 <span id="flow-storage" class="ctl-flow-inline"></span></legend><div class="seg" id="seg-storage" role="radiogroup" data-value="0"></div><p id="read-storage" class="ctl-read"></p></fieldset>
+            <fieldset class="ctl"><legend>广告档 <span id="flow-ad" class="ctl-flow-inline"></span></legend><div class="seg" id="seg-ad" role="radiogroup" data-value="0"></div><p id="read-ad" class="ctl-read"></p></fieldset>
+            <fieldset class="ctl"><legend>设备投入 <span id="flow-device" class="ctl-flow-inline"></span></legend><div class="seg" id="seg-device" role="radiogroup" data-value="低"></div><p id="read-device" class="ctl-read"></p><p id="device-lock-note" class="ctl-note warn-note" hidden>设备档只能持平或升档（历史最高档下限，新一局重置）</p></fieldset>
+            <fieldset class="ctl"><legend>员工投入 <span id="flow-staff" class="ctl-flow-inline"></span></legend><div class="seg" id="seg-staff" role="radiogroup" data-value="中"></div><p id="read-staff" class="ctl-read"></p></fieldset>
+            <div class="ctl ctl-run">
+              <button id="btn-run" class="btn-solid wide" type="button">执行</button>
+              <p id="run-note" class="ctl-note" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+        <!-- 右栏：保本线推导 -->
+        <aside class="ap-col ap-breakeven" data-kind="derived">
+          <div class="sec-label"><span class="sec-t">保本线</span><span class="sec-note">推导值</span></div>
+          <dl id="be-list" class="be-list"></dl>
+          <p class="be-note">推导值仅供决策参考，结算数字以剧情流为准。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- 速查手册抽屉 -->
+<div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+<aside id="manual-drawer" class="manual-drawer" aria-label="速查手册" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>速查手册</h2>
+    <button id="drawer-close" class="btn-ghost sm" type="button" aria-label="关闭手册">关闭</button>
+  </div>
+  <div id="manual-body" class="drawer-body"><p class="drawer-loading">读取中</p></div>
+</aside>
+
+<script type="module" src="/site.js"></script>
+<script src="./mock.js" data-testid="mock-data"></script>
+<script src="./knowledge-table.js"></script>
+<script src="./story.js?v=4" defer></script>
+<script src="./play.js?v=4" defer></script>
+</body>
+</html>

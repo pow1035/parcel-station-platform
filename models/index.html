@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/tomato.png">
+  <title>模型 | 多智能体快递驿站平台</title>
+  <meta name="description" content="多智能体快递驿站平台 — 接入你自己的 OpenAI 兼容模型服务，剧情反馈与对话全部由该模型生成。">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/models/models.css">
+</head>
+<body data-tone="dark">
+  <!-- 背景图照快照 models 页范式：fixed 铺底 + 压暗渐变，内容 z-index 之上 -->
+  <div class="bg-image" style="--bg-image: url('/images/models-still.webp'); --bg-position: center;" aria-hidden="true"></div>
+  <main class="guide-page models-page">
+    <header class="page-heading">
+      <div class="heading-title">
+        <p class="heading-kicker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="16" height="16" x="4" y="4" rx="2"></rect>
+            <rect width="6" height="6" x="9" y="9" rx="1"></rect>
+            <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"></path>
+          </svg>
+          Model connection
+        </p>
+        <h1>模型</h1>
+        <p class="heading-copy">平台不内置任何模型。接入一个 OpenAI 兼容服务后，剧情反馈、教练复盘与四个角色的对话全部由你的模型实时生成。</p>
+      </div>
+      <div class="heading-meta">
+        <span data-model-count>0</span>
+        <p>个模型名<br>已选</p>
+      </div>
+    </header>
+
+    <!-- 当前生效：接入状态一栏说清「用的是什么」，不接入就不能出内容 -->
+    <section class="services-section" aria-labelledby="current-heading">
+      <div class="services-heading">
+        <div>
+          <p class="models-section-kicker">Active</p>
+          <h2 id="current-heading">当前接入</h2>
+        </div>
+        <p data-current-note>读取中</p>
+      </div>
+      <div class="current-card" data-current-card>
+        <div class="current-main">
+          <span class="current-name" data-current-model>尚未接入模型</span>
+          <span class="current-desc" data-current-base>剧情与对话在接入之前不会生成任何内容。</span>
+        </div>
+        <div class="current-status">
+          <span class="status-item"><i class="dot" data-status-dot="available"></i>可用 <b data-status-value="available">--</b></span>
+          <span class="current-key" data-current-key></span>
+          <button class="ghost-button" type="button" data-provider-clear hidden>断开接入</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 接入表单：配置存服务端（key 只留服务端，接口只回掩码） -->
+    <section class="services-section" aria-labelledby="services-heading">
+      <div class="services-heading">
+        <div>
+          <p class="models-section-kicker">Connect</p>
+          <h2 id="services-heading">接入模型服务</h2>
+        </div>
+        <p>OpenAI 兼容接口 · 填 Base URL 与 API Key</p>
+      </div>
+
+      <form class="service-form" data-service-form>
+        <div class="service-grid">
+          <label class="service-wide">Base URL
+            <input name="base_url" type="url" inputmode="url" placeholder="例如：https://api.example.com/v1" autocomplete="off">
+          </label>
+          <label class="service-wide">API Key
+            <input name="api_key" type="password" autocomplete="new-password" placeholder="sk-...">
+          </label>
+          <div class="service-fetch">
+            <button class="ghost-button" type="button" data-fetch-models>获取模型列表</button>
+            <span class="service-hint">填好上面两项后点这里，再在下方选一个模型</span>
+          </div>
+          <section class="model-pick" data-model-pick aria-label="选择要启用的模型">
+            <div class="model-pick-heading">
+              <strong>该服务的模型</strong>
+              <span data-pick-count>先获取模型列表</span>
+            </div>
+            <div class="model-pick-list" data-model-list></div>
+          </section>
+        </div>
+        <div class="service-actions">
+          <button class="ghost-button" type="button" data-test-connection>测试连接</button>
+          <button class="accent-button" type="submit">保存并启用</button>
+          <span class="service-status" data-service-status aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+
+    <footer data-site-footer></footer>
+  </main>
+  <script type="module" src="/site.js"></script>
+  <script src="/models/models.js"></script>
+</body>
+</html>

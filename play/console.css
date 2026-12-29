@@ -1,0 +1,33 @@
+/* 教师控制台 · 沿用 Paper Workbench 暗色底 */
+.console-wrap {
+  max-width: 860px; margin: 0 auto; padding: 48px 20px 80px;
+  display: flex; flex-direction: column; gap: 22px;
+}
+.console-auth { font-family: var(--font-mono, monospace); font-size: .72rem; letter-spacing: .12em; color: var(--on-dark-faint, #8a8f98); }
+.console-auth.is-teacher { color: #7fb069; }
+.console-auth.is-denied { color: #d07a5a; }
+
+.console-card {
+  border: 1px solid var(--line-dark, #2a2d33); border-radius: 14px;
+  background: var(--panel-dark, #17191d); padding: 22px 24px;
+}
+.card-title { font-family: var(--font-mono, monospace); font-size: .72rem; letter-spacing: .2em; color: var(--accent, #c4795a); margin-bottom: 14px; }
+
+.round-state { font-size: .95rem; color: var(--on-dark, #e8e6e1); line-height: 1.9; margin-bottom: 16px; }
+.round-state b { color: var(--accent, #c4795a); }
+.round-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.round-actions .btn-solid, .round-actions .btn-ghost { padding: 9px 20px; font-size: .88rem; border-radius: 999px; cursor: pointer; }
+.round-actions button:disabled { opacity: .45; cursor: default; }
+
+.btn-solid { background: var(--accent, #c4795a); color: #fff; border: 1px solid transparent; }
+.btn-ghost { background: transparent; border: 1px solid var(--line-dark, #2a2d33); color: var(--on-dark-soft, #b8bcc4); }
+.btn-ghost:hover:not(:disabled) { color: var(--on-dark, #e8e6e1); border-color: var(--on-dark-faint, #8a8f98); }
+
+.console-note { margin: 14px 0 0; font-size: .78rem; line-height: 1.8; color: var(--on-dark-faint, #8a8f98); }
+.settle-info { font-size: .92rem; color: var(--on-dark-soft, #b8bcc4); line-height: 1.9; margin-bottom: 16px; }
+
+.ranking-body { font-size: .86rem; color: var(--on-dark-soft, #b8bcc4); }
+.ranking-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: .82rem; }
+.ranking-table th, .ranking-table td { border: 1px solid var(--line-dark, #2a2d33); padding: 7px 10px; text-align: left; font-variant-numeric: tabular-nums; }
+.ranking-table th { color: var(--on-dark, #e8e6e1); font-weight: 600; background: rgba(255,255,255,.03); }
+.ranking-table td.out { color: var(--on-dark-faint, #8a8f98); }

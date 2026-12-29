@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/tomato.png">
+  <title>404 | 快递驿站平台</title>
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/base.css">
+</head>
+<body data-tone="dark">
+  <main class="notfound">
+    <div>
+      <p class="notfound-kicker">Lost parcel</p>
+      <p class="code">404</p>
+      <p class="notfound-copy">这一页没有进站台账，包裹可能已经被领走了。</p>
+      <a class="notfound-home" href="/">返回首页</a>
+    </div>
+  </main>
+  <style>
+    body { display: grid; place-items: center; }
+    .notfound { text-align: center; padding: 24px; }
+    .notfound-kicker { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .34em; text-transform: uppercase; color: var(--coral); opacity: .8; margin-bottom: 18px; }
+    .notfound .code { font-family: var(--font-mono); font-size: clamp(3rem, 10vw, 6rem); font-weight: 500; letter-spacing: .1em; opacity: .9; }
+    .notfound-copy { margin-top: 14px; color: var(--on-dark-soft); opacity: .72; }
+    .notfound-home { display: inline-block; margin-top: 34px; padding: 12px 30px; border: 1px solid var(--line-dark); border-radius: 999px; font-family: var(--font-mono); font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--on-dark); transition: background .25s var(--ease), border-color .25s var(--ease); }
+    .notfound-home:hover { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .4); }
+  </style>
+  <script type="module" src="/site.js"></script>
+</body>
+</html>

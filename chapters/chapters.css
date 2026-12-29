@@ -1,0 +1,99 @@
+/* 篇章选择页 · 私有样式
+   结构保留旧 scene_card 信息架构（圆形头像 + 开放态彩色描边 / 未开放灰度 + 斜角标 +
+   篇章名 + 期数·课程 + 一句描述 + 底部按钮）；视觉全部换新底座暗色令牌。
+   禁：紫色渐变、玻璃拟态、发光按钮（见契约红线 8）。 */
+
+/* ---- 每页独立背景（经 base.css body::before 的压暗渐变；变量机制与底座兼容） ---- */
+body { --page-bg: url(/images/earth-orbit.webp); }
+body[data-tone="dark"]::before {
+  background: linear-gradient(rgba(7, 8, 10, .68), rgba(7, 8, 10, .8)),
+    var(--page-bg, url(/images/earth-orbit.webp)) center / cover no-repeat;
+}
+
+
+.chapter-grid {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter) clamp(56px, 9vh, 110px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (max-width: 980px) { .chapter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px) { .chapter-grid { grid-template-columns: 1fr; } }
+
+.chapter-card {
+  --ring: var(--accent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 22px 22px;
+  text-align: center;
+  overflow: hidden;
+  background: var(--panel-dark);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius);
+  transition: border-color .25s var(--ease), transform .25s var(--ease);
+}
+.chapter-card.is-open { border-color: var(--ring); box-shadow: 0 0 22px color-mix(in srgb, var(--ring) 16%, transparent); }
+.chapter-card.is-open:hover { transform: translateY(-3px); border-color: var(--ring); }
+
+/* 圆形立绘头像（C 立绘 PNG；开放卡彩色描边发光，锁定卡灰度） */
+.card-stage { display: grid; place-items: center; }
+.card-avatar-img {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--line-dark);
+}
+.is-open .card-avatar-img {
+  border-color: var(--ring);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--ring) 30%, transparent);
+}
+.is-locked .card-stage { filter: grayscale(.85); opacity: .6; }
+
+/* 未开放斜角标（右上，rotate 35deg，克制灰底） */
+.card-lock {
+  position: absolute;
+  top: 14px;
+  right: -34px;
+  transform: rotate(35deg);
+  padding: 3px 40px;
+  font-size: .72rem;
+  letter-spacing: .3em;
+  color: var(--on-dark-faint);
+  background: var(--panel-dark-2);
+  border: 1px solid var(--line-dark);
+}
+
+.card-name { margin-top: 16px; font-size: 1.06rem; font-weight: 600; letter-spacing: .04em; }
+.card-meta { margin-top: 7px; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .1em; line-height: 1.6; color: var(--on-dark-faint); }
+.card-desc { margin-top: 10px; min-height: 3.4em; font-size: .84rem; line-height: 1.7; color: var(--on-dark-faint); }
+
+.card-foot { margin-top: auto; padding-top: 14px; }
+.card-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: .86rem;
+  letter-spacing: .06em;
+  border: 1px solid transparent;
+  transition: background .2s var(--ease), color .2s var(--ease);
+}
+.is-open .card-btn { background: var(--accent); color: var(--on-dark); }
+.is-open .card-btn:hover { background: var(--accent-hover); }
+.is-open .card-btn-arrow { transition: transform .2s var(--ease); }
+.is-open .card-btn:hover .card-btn-arrow { transform: translateX(3px); }
+
+.is-locked .card-btn,
+.is-locked .chapter-card { cursor: default; }
+.is-locked .card-btn {
+  border-color: var(--line-dark);
+  color: var(--on-dark-faint);
+  background: transparent;
+}

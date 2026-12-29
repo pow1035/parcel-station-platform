@@ -1,0 +1,84 @@
+/* 登录页 · 左右分栏暗色表单
+   结构与样式取自 Paper Workbench 快照 login/index.html（index.8mriwEiD.css），
+   去掉 Astro scoped 标记；视觉底色换为驿站夜色（深青绿黑）。 */
+
+.login-shell { display: grid; grid-template-columns: minmax(360px, .92fr) minmax(480px, 1.08fr); min-height: 100svh; background: #121a17; color: #e8f0f7; }
+.login-visual { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; min-height: 100svh; padding: 2.5rem clamp(2rem, 4vw, 4.5rem) 3.5rem; background: #101615; color: #f5f6f2; }
+.visual-image { position: absolute; inset: 0; background: linear-gradient(rgba(10, 16, 15, .38), rgba(10, 16, 15, .38)), url(/images/bedroom-hero.webp) center / cover no-repeat; filter: saturate(.72) brightness(.58); transform: scale(1.02); }
+.visual-image:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 13, 12, .12) 0%, rgba(8, 13, 12, .55) 100%); }
+.login-visual:after { content: ""; position: absolute; inset: 0; background: #080d0c75; pointer-events: none; }
+.login-visual > .brand, .login-visual > .visual-copy { position: relative; z-index: 1; }
+.brand { font-size: 1.05rem; letter-spacing: .02em; }
+.brand strong { font-weight: 700; margin-left: .35em; }
+.visual-copy p, .visual-copy span { font-family: var(--font-mono); font-size: .64rem; letter-spacing: .28em; text-transform: uppercase; color: #ffffff94; }
+.visual-copy h1 { margin: .9rem 0 1rem; font-size: clamp(2.1rem, 3.5vw, 3.6rem); font-weight: 320; line-height: 1.35; letter-spacing: .03em; color: #f5f6f2; }
+.visual-quote { margin: 26px 0 30px; padding-left: 14px; border-left: 1px solid rgba(255, 255, 255, .24); max-width: 30em; }
+.visual-quote blockquote { margin: 0; font-size: .94rem; line-height: 2; letter-spacing: .02em; color: #ffffffd1; }
+.visual-quote figcaption { margin-top: 10px; }
+.visual-quote figcaption span { font-family: var(--font-mono); font-size: .64rem; letter-spacing: .18em; text-transform: uppercase; color: #ffffff80; }
+
+.login-panel { display: grid; grid-template-rows: auto 1fr auto; min-height: 100svh; padding: 2.5rem clamp(2rem, 7vw, 7rem) 2rem; }
+.mobile-brand { display: none; font-weight: 600; letter-spacing: .04em; }
+.login-form-wrap { place-self: center; width: min(100%, 420px); }
+
+/* hidden 属性必须赢过本页任何 display 规则 */
+form[hidden] { display: none !important; }
+
+/* ---- 登录 / 注册视图切换 tab ---- */
+.auth-tabs { display: flex; gap: .3rem; margin-bottom: 1.6rem; padding: .25rem; border: 1px solid #3c4a44; border-radius: 999px; width: max-content; }
+.auth-tab { min-height: 34px; padding: 0 1.2rem; font-size: .8rem; letter-spacing: .08em; color: #8a9992; background: transparent; border: 0; border-radius: 999px; transition: color .18s var(--ease), background .18s var(--ease); }
+.auth-tab:hover { color: #e8f0f7; }
+.auth-tab[aria-selected="true"] { color: #112b38; background: #f8f8f4; }
+
+.login-heading { position: relative; padding-left: 3.4rem; margin-bottom: .6rem; }
+.lock-mark { position: absolute; top: .1rem; left: 0; width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid #8a8f90; border-radius: 50%; color: #c9cdce; }
+.lock-mark svg { width: 18px; height: 18px; }
+.login-heading p { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .26em; text-transform: uppercase; color: #7f9089; }
+.login-heading h2 { margin-top: .35rem; font-size: 2rem; font-weight: 450; letter-spacing: .02em; }
+form { display: grid; gap: 1.35rem; margin-top: 3.2rem; }
+label { display: grid; gap: .55rem; color: #8a9992; font-size: .75rem; letter-spacing: .06em; }
+input { width: 100%; height: 48px; background: transparent; border: 0; border-bottom: 1px solid #3c4a44; border-radius: 0; font-size: 1rem; color: #e8f0f7; outline: 0; transition: border-color .18s var(--ease); }
+input:focus { border-color: #b7c9c0; }
+.password-field { display: block; position: relative; }
+.password-field input { padding-right: 44px; }
+.password-toggle { position: absolute; bottom: 5px; right: 0; width: 38px; height: 38px; display: grid; place-items: center; background: transparent; border: 0; color: #87968f; }
+.password-toggle svg { width: 18px; height: 18px; }
+.password-toggle .eye-closed, .password-toggle.is-visible .eye-open { display: none; }
+.password-toggle.is-visible .eye-closed { display: block; }
+.form-status { min-height: 1.2rem; color: #7f9089; font-size: .72rem; letter-spacing: .04em; }
+.form-status.is-error { color: #d08a80; }
+.form-status.is-ok { color: #8fc7a4; }
+.submit-button { display: flex; justify-content: space-between; align-items: center; width: 100%; height: 50px; padding: 0 1.15rem; background: #f8f8f4; border: 1px solid #f8f8f4; border-radius: 2px; color: #112b38; font-weight: 550; transition: background .18s var(--ease), transform .18s var(--ease); }
+.submit-button svg { width: 18px; height: 18px; }
+.submit-button:not(:disabled):hover, .submit-button:not(:disabled):focus-visible { background: #e4e6e1; transform: translateY(-1px); }
+.submit-button:disabled { cursor: wait; opacity: .54; }
+.login-links { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.5rem; font-size: .78rem; }
+.login-links a { color: #9db3d0; border-bottom: 1px solid transparent; transition: color .18s var(--ease), border-color .18s var(--ease); }
+.login-links a:hover { color: #e8f0f7; border-color: #9db3d0; }
+
+/* ---- 注册验证码 ---- */
+.email-code-row { display: flex; gap: .6rem; align-items: stretch; }
+.email-code-row input { flex: 1 1 auto; min-width: 0; }
+.code-button { flex: none; min-height: 40px; padding: 0 .9rem; margin-bottom: 4px; font-size: .72rem; letter-spacing: .04em; white-space: nowrap; color: #112b38; background: #f8f8f4; border: 1px solid #f8f8f4; border-radius: 3px; transition: background .18s var(--ease), opacity .18s var(--ease); }
+.code-button:hover:not(:disabled) { background: #e4e6e1; }
+.code-button:disabled { opacity: .45; cursor: not-allowed; }
+.code-status { min-height: 1rem; margin: 0; font-size: .7rem; letter-spacing: .04em; color: #7f9089; }
+.code-status.is-ok { color: #c9cdce; }
+.code-status.is-bad { color: #d08a80; }
+.login-hint { margin-top: 1.4rem; font-size: .7rem; line-height: 1.8; letter-spacing: .02em; color: #6f7f78; }
+.login-panel > footer { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; color: #6f7f78; }
+
+@keyframes form-error { 0%, to { transform: translate(0); } 25% { transform: translate(-5px); } 75% { transform: translate(5px); } }
+form.has-error { animation: .18s 2 form-error; }
+
+@media (width <= 760px) {
+  .login-shell { display: block; }
+  .login-visual { display: none; }
+  .login-panel { padding: 1.5rem 20px 1.4rem; }
+  .mobile-brand { display: block; }
+  .login-form-wrap { width: min(100%, 390px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  form.has-error { animation: none; }
+  .submit-button, .login-links a, .auth-tab { transition: none; }
+}

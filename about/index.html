@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/tomato.png">
+  <title>关于 | 多智能体快递驿站平台</title>
+  <meta name="description" content="多智能体快递驿站平台 — 经管实训虚拟仿真课程的玩法与评分口径。">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/about/about.css">
+</head>
+<body data-tone="dark">
+  <canvas class="fluid-canvas" data-fluid-canvas aria-hidden="true"></canvas>
+  <div class="about-veil" aria-hidden="true"></div>
+  <!-- 快照原版 fluid：炫彩流动背景；正文可读性由 .about-veil 压渐层保证 -->
+  <script src="/about/fluid.js"></script>
+
+  <main class="about-page">
+    <!-- 开篇：一句话主张 + 课程背景，不堆信息 -->
+    <section class="about-hero">
+      <p class="about-kicker">About · Station</p>
+      <h1>一间驿站，一学期经营。</h1>
+      <p class="hero-lead">你接手校园里的一间快递驿站，逐期决定结算价、货架、宣传与人手。想要的不是漂亮数字，而是活过七个月、并且活得下去。</p>
+      <dl class="hero-meta">
+        <div><dt>课程</dt><dd>经管实训虚拟仿真</dd></div>
+        <div><dt>学科</dt><dd>微观经济学 · 管理学 · 消费者行为学</dd></div>
+        <div><dt>周期</dt><dd>七期，一期一个月</dd></div>
+      </dl>
+    </section>
+
+    <!-- 三方：不是卡片，是三个立场。用头像 + 细分隔线建立节奏 -->
+    <section class="about-block" aria-labelledby="agents-title">
+      <header class="block-head">
+        <p class="block-kicker">Three parties</p>
+        <h2 id="agents-title">同一张账单上，三种互不相让的立场</h2>
+      </header>
+      <p class="block-lead">三方各有各的算法，也各有各的信息盲区——你永远不可能同时满足他们。</p>
+
+      <ol class="roster">
+        <li class="roster-item">
+          <img class="roster-avatar" src="/images/avatar_courier.webp" alt="" width="128" height="128" loading="lazy">
+          <div class="roster-body">
+            <div class="roster-head">
+              <h3>快递商</h3>
+              <span class="roster-role">上游渠道</span>
+            </div>
+            <p>按报价与结算规则给驿站派件。结算价越高，给你的件量越少；压低价格换量，单件利润就被摊薄。你和他谈的每一个价，都是在拿件量换毛利。</p>
+            <p class="roster-blind">他看不到你的满意度和投诉——问他口碑，他只会说：我只看结算价。</p>
+          </div>
+        </li>
+
+        <li class="roster-item">
+          <img class="roster-avatar" src="/images/avatar_student.webp" alt="" width="128" height="128" loading="lazy">
+          <div class="roster-body">
+            <div class="roster-head">
+              <h3>学生</h3>
+              <span class="roster-role">需求侧</span>
+            </div>
+            <p>用脚投票。取件价格、排队时长、货架好不好找、广告是否挡路，共同决定满意度与留存。体验一旦低于预期，他们随时转投校外代收点，而且不太会给你第二次机会。</p>
+            <p class="roster-blind">他们看不到你与快递商的结算价——在他们眼里，收费就是收费。</p>
+          </div>
+        </li>
+
+        <li class="roster-item">
+          <img class="roster-avatar" src="/images/avatar_logistics.webp" alt="" width="128" height="128" loading="lazy">
+          <div class="roster-body">
+            <div class="roster-head">
+              <h3>后勤</h3>
+              <span class="roster-role">监管方</span>
+            </div>
+            <p>按档位出账租金、水电、耗材；投诉随运营质量累积。预警、约谈、清退三道线摆在明面上，你越线一次，议价空间就少一分。</p>
+            <p class="roster-blind">他们只盯合规与投诉阈值，商务定价不在其职权内，不予干预。</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="ai-pair">
+        <article class="ai-item">
+          <img class="ai-avatar" src="/images/avatar_coach.webp" alt="" width="72" height="72" loading="lazy">
+          <div>
+            <div class="roster-head">
+              <h3>AI 教练</h3>
+              <span class="roster-role">拆账</span>
+            </div>
+            <p>每期结算后解释成本结构与改进方向。他只把账摊开给你看，不动你一分。</p>
+          </div>
+        </article>
+        <article class="ai-item">
+          <span class="ai-mark" aria-hidden="true">§</span>
+          <div>
+            <div class="roster-head">
+              <h3>AI 裁判</h3>
+              <span class="roster-role">定分</span>
+            </div>
+            <p>按公开口径宣读本期评分与理由。评分全部由公式算出，裁判只解释，不改分。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 评分：用真实比例条替代四张等大卡片，让权重差异看得见 -->
+    <section class="about-block" aria-labelledby="scoring-title">
+      <header class="block-head">
+        <p class="block-kicker">Scoring</p>
+        <h2 id="scoring-title">分数怎么来的</h2>
+      </header>
+      <p class="block-lead">综合分只有两个来源，一半看账，一半看人。所有分值由确定性公式计算，没有裁判主观加减分的余地。</p>
+
+      <div class="score-split" role="img" aria-label="综合分构成：利润占五成，主观评价占五成">
+        <div class="split-bar">
+          <span class="split-seg split-profit" style="--w:50"><b>利润 50</b></span>
+          <span class="split-seg split-subject" style="--w:50"><b>主观 50</b></span>
+        </div>
+      </div>
+
+      <div class="score-detail">
+        <div class="score-col">
+          <h3>主观评价的内部权重</h3>
+          <ul class="weight-list">
+            <li><span class="w-name">学生满意度</span><span class="w-bar" style="--w:20"></span><span class="w-val">20</span></li>
+            <li><span class="w-name">投诉控制</span><span class="w-bar" style="--w:15"></span><span class="w-val">15</span></li>
+            <li><span class="w-name">用户留存</span><span class="w-bar" style="--w:10"></span><span class="w-val">10</span></li>
+            <li><span class="w-name">经营稳健</span><span class="w-bar" style="--w:5"></span><span class="w-val">5</span></li>
+          </ul>
+        </div>
+        <div class="score-col score-col--notes">
+          <h3>几条要紧的口径</h3>
+          <ul class="note-list">
+            <li><strong>前六期不算分。</strong>练习期只跑剧情与反馈，第七期才按上述口径正式结算。</li>
+            <li><strong>满分线为基准。</strong>各项折算到满分线即得该项满分，超出不另行加分。</li>
+            <li><strong>出局即为零分。</strong>触碰清退线、满意度连续低迷或连续亏损，综合分直接归零，但过程分仍会展示，失败也要讲清楚。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer data-site-footer></footer>
+  <script type="module" src="/site.js"></script>
+</body>
+</html>

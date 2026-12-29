@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/tomato.png">
+  <title>登录 | 多智能体快递驿站平台</title>
+  <meta name="description" content="多智能体快递驿站平台 — 用驿站账号登录。">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/login/login.css">
+</head>
+<body data-tone="dark">
+  <main class="login-shell">
+    <section class="login-visual" aria-label="快递驿站平台">
+      <div class="visual-image" aria-hidden="true"></div>
+      <a class="brand" href="/" aria-label="返回驿站平台首页">
+        <span>驿站</span>
+        <strong>平台</strong>
+      </a>
+      <div class="visual-copy">
+        <p>Campus station console</p>
+        <h1>经营一学期驿站，<br>答案写进每一次结算。</h1>
+        <figure class="visual-quote">
+          <blockquote>雨夜，校园，一千件快递的归宿。</blockquote>
+          <figcaption><span>Station motto</span></figcaption>
+        </figure>
+        <span>Management console / 2026</span>
+      </div>
+    </section>
+
+    <section class="login-panel" aria-labelledby="login-title">
+      <a class="mobile-brand" href="/">多智能体快递驿站平台</a>
+      <div class="login-form-wrap">
+        <!-- 登录 / 注册 双视图：同一张卡片内切换，注册不跳外链 -->
+        <div class="auth-tabs" role="tablist" aria-label="登录或注册">
+          <button type="button" class="auth-tab" data-view-tab="signin" role="tab" aria-selected="true">登录</button>
+          <button type="button" class="auth-tab" data-view-tab="signup" role="tab" aria-selected="false">注册</button>
+        </div>
+        <div class="login-heading">
+          <span class="lock-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="16" r="1"></circle>
+              <rect x="3" y="10" width="18" height="12" rx="2"></rect>
+              <path d="M7 10V7a5 5 0 0 1 10 0v3"></path>
+            </svg>
+          </span>
+          <p data-heading-kicker>Station account</p>
+          <h2 id="login-title" data-view-title>登录</h2>
+        </div>
+        <form id="login-form" data-login-form method="post" action="/login/" novalidate onsubmit="return false">
+          <label>
+            <span>邮箱</span>
+            <input id="login-email" name="email" type="email" autocomplete="username" required aria-describedby="login-status">
+          </label>
+          <label>
+            <span>密码</span>
+            <span class="password-field">
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required aria-describedby="login-status">
+              <button type="button" class="password-toggle" data-password-toggle aria-label="显示密码" title="显示密码">
+                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+                  <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
+                  <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
+                  <line x1="2" x2="22" y1="2" y2="22"></line>
+                </svg>
+              </button>
+            </span>
+          </label>
+          <!-- role=alert：失败要立刻播报；输入框 aria-describedby 指向这里 -->
+          <p class="form-status" id="login-status" data-login-status role="alert" aria-live="assertive"></p>
+          <button class="submit-button" id="login-submit" type="submit">
+            <span data-submit-label>进入驿站</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+        </form>
+        <form id="signup-form" data-signup-form method="post" action="/login/" novalidate onsubmit="return false" hidden>
+          <label>
+            <span>姓名（选填）</span>
+            <input id="signup-name" name="name" type="text" autocomplete="name" placeholder="请输入真实姓名" aria-describedby="signup-status">
+          </label>
+          <label>
+            <span>学校邮箱</span>
+            <input id="signup-email" name="email" type="email" autocomplete="username" placeholder="学号@buct.edu.cn" required aria-describedby="signup-status">
+          </label>
+          <p class="code-status" data-code-status aria-live="polite" hidden></p>
+          <label>
+            <span>密码（至少 6 位）</span>
+            <span class="password-field">
+              <input id="signup-password" name="password" type="password" autocomplete="new-password" required aria-describedby="signup-status">
+              <button type="button" class="password-toggle" data-signup-password-toggle aria-label="显示密码" title="显示密码">
+                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+                  <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
+                  <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
+                  <line x1="2" x2="22" y1="2" y2="22"></line>
+                </svg>
+              </button>
+            </span>
+          </label>
+          <label>
+            <span>确认密码</span>
+            <input id="signup-password2" name="password2" type="password" autocomplete="new-password" required aria-describedby="signup-status">
+          </label>
+          <p class="form-status" id="signup-status" data-signup-status role="alert" aria-live="assertive"></p>
+          <button class="submit-button" id="signup-submit" type="submit">
+            <span>创建账号并进入</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+        </form>
+        <p class="login-links">
+          <a class="login-back" href="/">返回站点</a>
+        </p>
+        <p class="login-hint" data-auth-hint>密码经加密存储在本站，不会外发。仅限学校邮箱（@buct.edu.cn）注册。</p>
+      </div>
+      <footer>
+        <span>Protected area</span>
+        <span>Station / 8788</span>
+      </footer>
+    </section>
+  </main>
+  <script type="module" src="/login/login.js"></script>
+</body>
+</html>

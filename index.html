@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/tomato.png">
+  <title>多智能体快递驿站平台</title>
+  <meta name="description" content="多智能体快递驿站平台 — 经营一学期驿站，把一次结算变成一堂经营课。">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/base.css?v=4">
+  <link rel="stylesheet" href="/index.css?v=4">
+  <style>
+    /* 首页禁用共享 earth-orbit 底图：hero 场景铺满 100svh，下方用暗色渐变过渡，避免大色块透出 */
+    body[data-tone="dark"]::before { background-image: none; }
+  </style>
+</head>
+<body data-tone="dark">
+  <section class="hero" aria-label="雨夜驿站场景">
+    <div class="hero-stage">
+      <!-- 场景 A：雨夜驿站（同源 iframe，内部交互与加载引导由 scene 自带，勿改） -->
+      <iframe class="hero-scene" src="/scene/" title="雨夜驿站场景" tabindex="-1" scrolling="no"></iframe>
+      <div class="hero-veil" aria-hidden="true"></div>
+    </div>
+    <div class="hero-typing" aria-hidden="true"
+      data-typing-acts='[["雨夜，校园，一千件快递的归宿。","把一次结算，变成一堂经营课。"],["雨还没停，取件的学生排到门口。","定价、货架、宣传、人手，这一期怎么排。"]]'>
+      <p class="typing-line typing-primary"><span data-typing-primary></span></p>
+      <p class="typing-line typing-secondary"><span data-typing-secondary></span></p>
+    </div>
+    <p class="visually-hidden">雨夜，校园，一千件快递的归宿。把一次结算，变成一堂经营课。雨还没停，取件的学生排到门口。定价、货架、宣传、人手，这一期怎么排。</p>
+    <!-- 未登录落地入口：动画底部明显的登录/注册按钮（site.js 按会话状态切换显隐） -->
+    <a class="hero-login" href="/login/" data-guest-only>登录 / 注册</a>
+    <a class="scroll-cue" href="#chapters-entry" aria-label="查看篇章入口" data-auth-gated></a>
+  </section>
+
+  <!-- 篇章入口与页脚：登录后可见（index.js 按 /api/auth/session 切换，未登录隐藏） -->
+  <section class="chapters-entry" id="chapters-entry" aria-label="篇章入口" data-auth-gated>
+    <div class="entry-card">
+      <p class="entry-kicker">Chapters · 经管实训虚拟仿真</p>
+      <h2>经营一学期驿站，答案写进每一次结算。</h2>
+      <p class="entry-copy">快递商报价、学生下单、后勤出账，三方意见在同一张月度账单上交汇。逐期做完定价、货架、宣传、人手的决策，AI 教练拆成本，AI 裁判按公开口径给分。</p>
+      <a class="entry-button" href="/chapters/">
+        进入篇章
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17 17 7"></path>
+          <path d="M8 7h9v9"></path>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <footer data-site-footer data-auth-gated></footer>
+  <script type="module" src="/site.js?v=4"></script>
+  <script type="module" src="/index.js?v=4"></script>
+</body>
+</html>

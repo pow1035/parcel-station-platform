@@ -1,0 +1,59 @@
+/* 首页 · 雨夜驿站场景 hero + 打字机 + 篇章入口
+   布局与节奏照抄 Paper Workbench 快照 index.C6IRV2jN.css 的 hero 段；
+   hero 背景由 bedroom-hero.webp 换成场景 A（同源 iframe），暗色压暗渐变层保留。 */
+
+.hero { position: relative; display: grid; place-items: center; min-height: 100svh; color: #fff; }
+
+/* 场景 A 舞台：铺满 hero 的同源 iframe + 快照原样的压暗渐变层（去掉 url 图层）
+   覆盖层一律 pointer-events:none，指针事件穿透到 iframe，场景才能自由拖拽/缩放。 */
+.hero-stage { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hero-scene { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; pointer-events: auto; }
+.hero-veil { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#07080a33, #07080a75 72%, #07080ac7), linear-gradient(90deg, rgba(7, 8, 10, .3) 0%, transparent 42%, rgba(7, 8, 10, .28) 100%); }
+
+/* 中央文案层不拦截场景拖拽；可交互的滚动提示单独放开 pointer-events */
+.hero-typing { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; pointer-events: none; width: 100%; color: #fafafa; text-shadow: 0 2px 30px rgba(0, 0, 0, .74); padding: 0 24px; transform: translateY(-2vh); }
+.typing-line { font-weight: 300; }
+.typing-primary { display: flex; align-items: flex-end; justify-content: center; min-height: 4.2rem; font-size: clamp(1.7rem, 5.4vw, 2.9rem); line-height: 1.3; }
+.typing-secondary { min-height: 1.9rem; margin-top: 1.35rem; font-size: clamp(.95rem, 2.4vw, 1.1rem); line-height: 1.85; text-align: center; color: #ffffffc2; }
+.typing-line span:after { content: ""; display: none; width: 1px; height: 1em; margin-left: .24em; background: currentColor; vertical-align: -.12em; }
+.typing-line span.is-active:after { display: inline-block; animation: typing-caret .82s step-end infinite; }
+@keyframes typing-caret { 0%, 48% { opacity: 1; } 49%, to { opacity: 0; } }
+
+.scroll-cue { z-index: 2; position: absolute; bottom: 32px; left: 50%; width: 28px; height: 44px; border: 1px solid rgba(255, 255, 255, .62); border-radius: 999px; transform: translate(-50%); transition: border-color .25s var(--ease); pointer-events: auto; }
+.scroll-cue:hover { border-color: #fff; }
+.scroll-cue:after { content: ""; position: absolute; top: 8px; left: 50%; width: 4px; height: 8px; border-radius: 2px; background: #fff; transform: translate(-50%); animation: cue 1.8s var(--ease) infinite; }
+
+/* 未登录落地入口：动画底部居中的登录/注册按钮（登录后由 [data-guest-only] 规则隐藏） */
+.hero-login { z-index: 2; position: absolute; bottom: 96px; left: 50%; transform: translateX(-50%); padding: 13px 44px; border-radius: 999px; background: #2f6f4f; color: #f3f8f9; font-size: .95rem; letter-spacing: .18em; white-space: nowrap; box-shadow: 0 10px 34px rgba(0, 0, 0, .45); transition: background .25s var(--ease), transform .25s var(--ease); pointer-events: auto; }
+.hero-login:hover { background: #3a8a61; transform: translateX(-50%) translateY(-2px); }
+/* 登录后隐藏访客入口；会话接口失败按未登录外观兜底（body[data-guest] 由 index.js 维护） */
+.hero-login[data-guest-only] { display: none; }
+body[data-guest] .hero-login[data-guest-only] { display: inline-block; }
+@keyframes cue { 0% { opacity: 0; transform: translate(-50%); } 40% { opacity: 1; } to { opacity: 0; transform: translate(-50%, 12px); } }
+
+/* 未登录形态：场景 + 打字机即整屏，隐藏篇章入口/页脚/滚动提示后 hero 保持满屏 */
+body[data-guest] .hero { min-height: 100svh; }
+body[data-guest] [data-auth-gated] { display: none !important; }
+[hidden] { display: none !important; }
+
+/* 登录后首页：场景只作背景（保留自带 idle 环绕动画），指针事件还给页面内容 */
+body[data-authed] .hero-scene { pointer-events: none; }
+
+/* ---- 篇章入口（克制的暗色一屏：透明底浮在渐变上，不用不透明色块）---- */
+.chapters-entry { position: relative; min-height: 100svh; display: grid; align-items: center; background: linear-gradient(180deg, rgba(14, 18, 25, 0) 0%, rgba(14, 18, 25, .85) 26%, #0E1219 100%); }
+body[data-guest] .chapters-entry { background: none; }
+.entry-card { width: min(680px, 100% - 48px); margin: 0 auto; padding: clamp(2rem, 5vh, 3.2rem) 0; }
+.entry-kicker { font-family: var(--font-mono); font-size: .68rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; opacity: .62; }
+.entry-card h2 { margin-top: .9rem; font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 500; line-height: 1.55; letter-spacing: .02em; }
+.entry-copy { margin-top: 1.1rem; max-width: 62ch; font-size: .92rem; line-height: 1.95; color: var(--on-dark-soft); opacity: .86; }
+.entry-button { display: inline-flex; align-items: center; gap: .5rem; margin-top: 2.2rem; padding: 13px 28px; border: 1px solid rgba(255, 255, 255, .32); border-radius: 999px; font-size: .88rem; letter-spacing: .12em; color: var(--on-dark); transition: background .25s var(--ease), border-color .25s var(--ease), gap .22s var(--ease); }
+.entry-button:hover { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .55); gap: .8rem; }
+.entry-button svg { width: 15px; height: 15px; }
+
+/* 首页页脚：暗色延续 */
+body[data-tone="dark"] .page-footer { color: var(--on-dark-faint); }
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue:after { animation: none; }
+  .entry-button, .scroll-cue { transition: none; }
+}

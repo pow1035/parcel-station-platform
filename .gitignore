@@ -1,0 +1,11 @@
+# 运行时数据、密钥、截图与缓存：只留本机，不进版本库
+config/mail.json
+kernel-api/data/
+shots/
+chat/shots/
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store

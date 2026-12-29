@@ -1,0 +1,39 @@
+/* 驿站平台 · 全局令牌（源自 Paper Workbench 线上快照 reader.BuJtFRLz.css :root，禁自创渐变发光） */
+:root {
+  --font-sans: "Inter", "Noto Sans SC", "Microsoft YaHei", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  --font-serif: "Newsreader", Georgia, "Songti SC", serif;
+  --ink: #112b38;
+  --ink-soft: #3f5560;
+  --ink-faint: #747a7b;
+  --paper: #f8f8f4;
+  --card: #f5f7f6;
+  --card-alt: #f3f8f9;
+  --line: #e0ebe4;
+  --coral: #ffb494;
+  --coral-soft: #ffc2a8;
+  --coral-deep: #c58169;
+  --sage: #4A6580;
+  --ink-dark: #0E1219;
+  --panel-dark: #17201d;
+  --panel-dark-2: #17191a;
+  --on-dark: #f3f8f9;
+  --on-dark-soft: rgba(255, 255, 255, .82);
+  --on-dark-faint: rgba(255, 255, 255, .55);
+  --line-dark: rgba(255, 255, 255, .18);
+  --accent: #a85f47;
+  --accent-hover: #8f4f3a;
+  --accent-tint: rgba(168, 95, 71, .1);
+  --ok: #3f6f9a;
+  --warn: #a87331;
+  --danger: #a8433a;
+  --blue: #739bff;
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --shadow-soft: 0 18px 48px rgba(17, 43, 56, .12);
+  --shadow-lift: 0 28px 70px rgba(17, 43, 56, .18);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --page-max: 1120px;
+  --gutter: clamp(20px, 5vw, 72px);
+}

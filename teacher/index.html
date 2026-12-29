@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教师端 · 多智能体快递驿站平台</title>
+<link rel="icon" href="/tomato.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/base.css?v=4">
+<link rel="stylesheet" href="/teacher/teacher.css?v=4">
+</head>
+<body data-tone="dark" data-page="teacher">
+
+<header class="status-bar" aria-label="教师端">
+  <div class="status-row">
+    <span class="st-title">实训控制台</span>
+    <span id="run-state-badge" class="run-badge" data-state="none">读取中</span>
+    <span id="run-round-label" class="st-round">轮次 -</span>
+    <span class="st-spacer"></span>
+    <span id="teacher-who" class="st-who"></span>
+    <button id="btn-logout" class="btn-ghost sm" type="button">退出登录</button>
+  </div>
+</header>
+
+<main class="teacher-main">
+  <!-- 主操作区：waiting 只有开始；active 只有结束；closed 只有重结算/下一轮/导出 -->
+  <section class="ops-card" aria-label="整轮控制">
+    <div class="ops-head">
+      <h2>整轮实训控制</h2>
+      <p class="ops-note">教师只控制整轮的开始与结束；每一期由学生自行推进（共 7 期）。</p>
+    </div>
+    <div class="ops-actions">
+      <button id="btn-start" class="btn-solid" type="button" hidden>开始本轮实训</button>
+      <button id="btn-close" class="btn-solid danger" type="button" hidden>结束本轮实训并出分</button>
+      <button id="btn-resettle" class="btn-ghost" type="button" hidden>重新结算</button>
+      <button id="btn-next" class="btn-solid" type="button" hidden>开启下一轮</button>
+      <a id="btn-export" class="btn-ghost" href="" hidden>导出成绩 CSV</a>
+    </div>
+    <p id="ops-note" class="ops-state-note" aria-live="polite"></p>
+  </section>
+
+  <!-- 学生花名册：姓名、邮箱、期次、完成/缺交；无成绩数字 -->
+  <section class="roster-card" aria-label="学生进度">
+    <div class="ops-head">
+      <h2>学生进度</h2>
+      <p class="ops-note">每 3 秒自动刷新。缺交 = 已进入课堂但还没有完成第 1 期提交。</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="roster-table">
+        <thead>
+          <tr><th>姓名</th><th>邮箱</th><th>当前期次</th><th>状态</th></tr>
+        </thead>
+        <tbody id="roster-body"><tr><td colspan="4" class="cell-empty">读取中</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 成绩与排名（公布后可见） -->
+  <section class="roster-card" aria-label="成绩与排名">
+    <div class="ops-head">
+      <h2>成绩与排名</h2>
+      <p class="ops-note">结束本轮实训并出分后公布；公布前这里不显示任何分数。</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="score-table">
+        <thead>
+          <tr><th>排名</th><th>姓名</th><th>邮箱</th><th>终期分</th><th>状态</th></tr>
+        </thead>
+        <tbody id="score-body"><tr><td colspan="5" class="cell-empty">成绩尚未公布</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 轮次列表 -->
+  <section class="roster-card" aria-label="历史轮次">
+    <div class="ops-head">
+      <h2>轮次列表</h2>
+      <p class="ops-note">历史轮次保持 closed，成绩不可修改；可单独查看与导出。</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="rounds-table">
+        <thead>
+          <tr><th>轮次</th><th>状态</th><th>公布</th><th>出分人数</th><th>操作</th></tr>
+        </thead>
+        <tbody id="rounds-body"><tr><td colspan="5" class="cell-empty">读取中</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<!-- 结束出分二次确认 -->
+<div id="close-modal" class="modal-backdrop" hidden onclick="if(event.target===this)this.hidden=true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="close-modal-title">
+    <h2 id="close-modal-title">结束本轮实训并出分</h2>
+    <p id="close-modal-text">将统一结算全班终期成绩并公布排名，结束后不能再提交。确认结束？</p>
+    <div id="close-modal-unfinished" class="unfinished-box" hidden>
+      <p class="uf-title">以下学生未完成，将被标记「未完成」，不参与排名：</p>
+      <ul id="close-modal-uf-list"></ul>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" onclick="location.reload()">刷新页面</button>
+      <button id="close-cancel" class="btn-ghost" type="button" onclick="document.getElementById('close-modal').hidden=true">取消</button>
+      <button id="close-confirm" class="btn-solid danger" type="button">确认结束并出分</button>
+    </div>
+  </div>
+</div>
+
+<!-- 开启下一轮二次确认 -->
+<div id="next-modal" class="modal-backdrop" hidden onclick="if(event.target===this)this.hidden=true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="next-modal-title">
+    <h2 id="next-modal-title">开启下一轮</h2>
+    <p>本轮成绩已保存，下一轮所有学生从第 1 期重新开始，学生账号不变。</p>
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" onclick="location.reload()">刷新页面</button>
+      <button id="next-cancel" class="btn-ghost" type="button" onclick="document.getElementById('next-modal').hidden=true">取消</button>
+      <button id="next-confirm" class="btn-solid" type="button">确认开启</button>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;color:rgba(243,248,249,0.35);font-size:11px">教师端 v2.4</p>
+<script src="/teacher/teacher.mjs?v=4" type="module"></script>
+</body>
+</html>
