@@ -1720,3 +1720,7 @@ async def get_chat_stream(conv_id: str, ticket: str, request: Request):
             yield ev
 
     return EventSourceResponse(gen())
+
+# ---------------- 阶段一 / 三 / 四 业务路由 ----------------
+from stages.router import build_stages_router as _build_stages_router
+app.include_router(_build_stages_router(SCHOOL, user_of))

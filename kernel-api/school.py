@@ -96,6 +96,13 @@ CREATE TABLE IF NOT EXISTS meta (
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS stage_states (
+  email       TEXT NOT NULL,
+  stage_key   TEXT NOT NULL,
+  state       TEXT NOT NULL,
+  updated_at  TEXT NOT NULL,
+  PRIMARY KEY (email, stage_key)
+);
 """
 
 
@@ -643,3 +650,33 @@ class SchoolStore:
             return data if isinstance(data, dict) else None
         except Exception:
             return None
+
+    # ---------------- 阶段一 / 三 / 四独立进度（按 email + stage_key 隔离） ----------------
+    def get_stage_state(self, email: str, stage_key: str) -> Optional[dict]:
+        with self._lock:
+            row = self._db().execute(
+                "SELECT state FROM stage_states WHERE email=? AND stage_key=?",
+                (normalize_email(email), str(stage_key)),
+            ).fetchone()
+        return self._decode_state(row["state"]) if row else None
+
+    def save_stage_state(self, email: str, stage_key: str, state: dict) -> None:
+        with self._lock:
+            db = self._db()
+            db.execute(
+                "INSERT INTO stage_states(email, stage_key, state, updated_at) VALUES(?,?,?,?) "
+                "ON CONFLICT(email, stage_key) DO UPDATE SET state=excluded.state, "
+                "updated_at=excluded.updated_at",
+                (normalize_email(email), str(stage_key),
+                 json.dumps(state, ensure_ascii=False), _iso()),
+            )
+            db.commit()
+
+    def delete_stage_state(self, email: str, stage_key: str) -> None:
+        with self._lock:
+            db = self._db()
+            db.execute(
+                "DELETE FROM stage_states WHERE email=? AND stage_key=?",
+                (normalize_email(email), str(stage_key)),
+            )
+            db.commit()

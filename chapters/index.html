@@ -4,42 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>篇章 · 多智能体快递驿站平台</title>
-<meta name="description" content="按篇章推进经管实训：月度运营仿真当前开放，其余篇章陆续开放。">
 <link rel="icon" href="/tomato.png">
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/base.css">
-<link rel="stylesheet" href="./chapters.css">
+<link rel="stylesheet" href="/stages-common.css?v=20261229d">
+<link rel="stylesheet" href="./chapters.css?v=20261229d">
 </head>
 <body data-tone="dark">
+<header data-site-header></header>
 <main>
   <section class="page-heading">
     <div class="heading-main">
       <div class="heading-kicker">Chapters</div>
-      <h1>篇章</h1>
-      <p class="heading-copy">经管实训按篇章推进：当前开放「月度运营仿真」，其余篇章随课程进度陆续开放。</p>
+      <h1>四个阶段，一套经营</h1>
+      <p class="heading-copy">从选址开店、月度运营、服务竞争到长期战略，每一章对应不同的经管核心课程。全部 4 个阶段现已开放，可按顺序完整推演。</p>
     </div>
-    <div class="heading-count"><strong>1 / 4</strong><span>开放篇章</span></div>
+    <span class="heading-note">已开放 4 / 4 个篇章</span>
   </section>
 
-  <section class="chapter-grid" aria-label="篇章列表">
-    <!-- 卡 1 · 创业投资选址（未开放 · courier） -->
-    <article class="chapter-card is-locked" style="--ring:#5ba8ff">
-      <div class="card-lock" aria-label="敬请期待">敬请期待</div>
+  <section id="journey-bar" class="journey-bar" aria-label="驿站成长旅程"></section>
+
+  <section class="chapter-grid" aria-label="课程篇章">
+    <!-- 卡 1 · 创业投资选址（开放 · coach） -->
+    <article class="chapter-card is-open" style="--ring:#f5b96b">
       <div class="card-stage" aria-hidden="true">
-        <img class="card-avatar-img" src="/images/avatar_courier.webp" alt="">
+        <img class="card-avatar-img" src="/images/avatar_coach.webp" alt="">
       </div>
       <h2 class="card-name">创业投资选址</h2>
-      <p class="card-meta">共 1 期 · 课程综合</p>
-      <p class="card-desc">开局一笔钱：在校园里为你的驿站选一个黄金铺位</p>
+      <p class="card-meta">6 步轻沙盘 · 创业管理 + 市场调研</p>
+      <p class="card-desc">四校选址、情报甄别、经营假设、商业画布、融资与三方谈判</p>
       <div class="card-foot">
-        <button class="card-btn" type="button" disabled>后续开放</button>
+        <a class="card-btn" href="/stage1/">进入篇章<span class="card-btn-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
 
-    <!-- 卡 2 · 月度运营仿真（开放 · coach） -->
-    <article class="chapter-card is-open" style="--ring:#ffb45c">
+    <!-- 卡 2 · 月度运营仿真（开放 · courier） -->
+    <article class="chapter-card is-open" style="--ring:#ffb494">
       <div class="card-stage" aria-hidden="true">
-        <img class="card-avatar-img" src="/images/avatar_coach.webp" alt="">
+        <img class="card-avatar-img" src="/images/avatar_courier.webp" alt="">
       </div>
       <h2 class="card-name">月度运营仿真</h2>
       <p class="card-meta">共 7 期 · 微观经济学 + 管理学 + 消费者行为学</p>
@@ -49,36 +51,36 @@
       </div>
     </article>
 
-    <!-- 卡 3 · 服务与竞争优化（未开放 · student） -->
-    <article class="chapter-card is-locked" style="--ring:#ff8bc2">
-      <div class="card-lock" aria-label="敬请期待">敬请期待</div>
+    <!-- 卡 3 · 服务与竞争优化（开放 · student） -->
+    <article class="chapter-card is-open" style="--ring:#ff8bc2">
       <div class="card-stage" aria-hidden="true">
         <img class="card-avatar-img" src="/images/avatar_student.webp" alt="">
       </div>
       <h2 class="card-name">服务与竞争优化</h2>
-      <p class="card-meta">共 2 期 · 课程综合</p>
-      <p class="card-desc">服务细节与同行竞争的进阶博弈</p>
+      <p class="card-meta">共 2 期 · 运营管理 + 组织行为 + 市场营销</p>
+      <p class="card-desc">3-1 服务管控与 3-2 市场竞争两回合博弈，含三维评分与 11 行台账</p>
       <div class="card-foot">
-        <button class="card-btn" type="button" disabled>后续开放</button>
+        <a class="card-btn" href="/stage3/">进入篇章<span class="card-btn-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
 
-    <!-- 卡 4 · 长期战略评估（未开放 · logistics） -->
-    <article class="chapter-card is-locked" style="--ring:#4fd1a5">
-      <div class="card-lock" aria-label="敬请期待">敬请期待</div>
+    <!-- 卡 4 · 长期战略评估（开放 · logistics） -->
+    <article class="chapter-card is-open" style="--ring:#4fd1a5">
       <div class="card-stage" aria-hidden="true">
         <img class="card-avatar-img" src="/images/avatar_logistics.webp" alt="">
       </div>
       <h2 class="card-name">长期战略评估</h2>
-      <p class="card-meta">共 2 期 · 课程综合</p>
-      <p class="card-desc">长期视角：扩店、加盟还是守住基本盘</p>
+      <p class="card-meta">战略决策局 · 战略管理综合</p>
+      <p class="card-desc">三情景四筹码 3 年现金流推演、反事实对比、止损线与 SWOT/PEST 复盘</p>
       <div class="card-foot">
-        <button class="card-btn" type="button" disabled>后续开放</button>
+        <a class="card-btn" href="/stage4/">进入篇章<span class="card-btn-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
   </section>
 </main>
 <footer data-site-footer></footer>
+<div id="report-modal" class="report-modal" hidden></div>
 <script type="module" src="/site.js"></script>
+<script type="module" src="./chapters.js?v=20261229d"></script>
 </body>
 </html>

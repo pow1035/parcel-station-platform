@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阶段三 · 服务与竞争优化 · 多智能体快递驿站平台</title>
+<link rel="icon" href="/tomato.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/stages-common.css?v=20261229d">
+<style>
+  body.stage-page { --stage-ring: #ff8bc2; }
+  .diag-list { display: grid; gap: 10px; }
+  .diag-item {
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--panel-dark-2);
+    border-left: 3px solid var(--stage-ring);
+    border-top: 1px solid var(--line-dark);
+    border-right: 1px solid var(--line-dark);
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .grade-pill {
+    display: inline-grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    font-size: 24px;
+    font-weight: 800;
+    font-family: var(--font-mono);
+    background: var(--stage-ring);
+    color: #101418;
+  }
+  .kb-card {
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    background: var(--panel-dark-2);
+    border: 1px solid var(--line-dark);
+  }
+</style>
+</head>
+<body class="stage-page" data-tone="dark" data-page="stage3">
+<header data-site-header></header>
+<main class="stage-wrap">
+  <div class="stage-crumb">
+    <span><a href="/chapters/">篇章总览</a> / 阶段三 · 服务与竞争优化</span>
+    <span id="s3-status-hint">两期推演 · 诊断 / 决策 / 验证</span>
+  </div>
+
+  <section class="stage-hero">
+    <div class="stage-hero-left">
+      <img class="stage-hero-avatar" src="/images/avatar_student.webp" alt="">
+      <div>
+        <div class="stage-kicker">Stage 03 · Service Control &amp; Competition</div>
+        <h1>服务与竞争优化 · 两期进阶博弈</h1>
+        <p>先在 3-1 期稳住服务质量、错件率与员工满意度，再在 3-2 期完成差异化定价、竞品回应与派费谈判。</p>
+      </div>
+    </div>
+    <div class="stage-hero-actions">
+      <button id="btn-s3-demo" class="s-btn" type="button">一键示范组合</button>
+      <button id="btn-s3-reset" class="s-btn s-btn-danger" type="button">清空重来</button>
+    </div>
+  </section>
+
+  <div id="s3-auth-gate" class="auth-gate" hidden>
+    <h2>请先登录后进入阶段三</h2>
+    <p>你的接手基线、两期推演台账与三维评分将按账号保存。</p>
+    <a class="s-btn s-btn-primary" href="/login/?next=%2Fstage3%2F">前往登录 / 注册</a>
+  </div>
+
+  <div id="s3-root" hidden>
+    <nav id="s3-tabs" class="stage-tabs" aria-label="阶段三页签"></nav>
+    <div id="s3-view"></div>
+  </div>
+</main>
+<footer data-site-footer></footer>
+<div id="s3-toast" class="s-toast" hidden></div>
+<script type="module" src="/site.js"></script>
+<script type="module" src="./stage3.js?v=20261229d"></script>
+</body>
+</html>

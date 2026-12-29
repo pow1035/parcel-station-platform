@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阶段四 · 长期战略评估 · 多智能体快递驿站平台</title>
+<link rel="icon" href="/tomato.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/stages-common.css?v=20261229d">
+<style>
+  body.stage-page { --stage-ring: #4fd1a5; }
+  .weight-row {
+    display: grid;
+    grid-template-columns: 110px 1fr 70px;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--panel-dark-2);
+    border: 1px solid var(--line-dark);
+    margin-bottom: 10px;
+  }
+  .weight-pct {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--stage-ring);
+  }
+</style>
+</head>
+<body class="stage-page" data-tone="dark" data-page="stage4">
+<header data-site-header></header>
+<main class="stage-wrap">
+  <div class="stage-crumb">
+    <span><a href="/chapters/">篇章总览</a> / 阶段四 · 长期战略评估</span>
+    <span id="s4-save-hint">战略投资决策局 · 3 年视野</span>
+  </div>
+
+  <section class="stage-hero">
+    <div class="stage-hero-left">
+      <img class="stage-hero-avatar" src="/images/avatar_logistics.webp" alt="">
+      <div>
+        <div class="stage-kicker">Stage 04 · Long-Term Strategic Assessment</div>
+        <h1>长期战略评估 · 战略投资决策局</h1>
+        <p>在保守、中性、压力三类外部情景下配置维持、副业、扩张、退出四套筹码，完成 3 年现金流结算、反事实对比与 SWOT/PEST 复盘。</p>
+      </div>
+    </div>
+    <div class="stage-hero-actions">
+      <button id="btn-s4-save" class="s-btn" type="button">保存草稿</button>
+      <button id="btn-s4-reset" class="s-btn s-btn-danger" type="button">清空重来</button>
+    </div>
+  </section>
+
+  <div id="s4-auth-gate" class="auth-gate" hidden>
+    <h2>请先登录后进入阶段四</h2>
+    <p>你的战略筹码配置、结算记录、止损线与 SWOT/PEST 知识点卡将按账号保存。</p>
+    <a class="s-btn s-btn-primary" href="/login/?next=%2Fstage4%2F">前往登录 / 注册</a>
+  </div>
+
+  <div id="s4-root" hidden>
+    <nav id="s4-tabs" class="stage-tabs" aria-label="阶段四步骤"></nav>
+    <div id="s4-view"></div>
+  </div>
+</main>
+<footer data-site-footer></footer>
+<div id="s4-toast" class="s-toast" hidden></div>
+<script type="module" src="/site.js"></script>
+<script type="module" src="./stage4.js?v=20261229d"></script>
+</body>
+</html>

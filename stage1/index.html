@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阶段一 · 创业投资选址 · 多智能体快递驿站平台</title>
+<link rel="icon" href="/tomato.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/stages-common.css?v=20261229d">
+<style>
+  body.stage-page { --stage-ring: #f5b96b; }
+  .campus-map {
+    width: 100%;
+    background: #0d1218;
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    margin-bottom: 16px;
+  }
+  .campus-map svg { width: 100%; height: auto; display: block; }
+  .intel-card {
+    padding: 15px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line-dark);
+    background: var(--panel-dark-2);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .intel-card.is-viewed {
+    border-color: color-mix(in srgb, var(--stage-ring) 45%, var(--line-dark));
+  }
+  .intel-body {
+    font-size: 13px;
+    color: var(--on-dark-soft);
+    line-height: 1.65;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .03);
+  }
+  .nego-log {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 12px;
+    max-height: 240px;
+    overflow: auto;
+  }
+  .nego-msg {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #0f1419;
+    border: 1px solid var(--line-dark);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+</style>
+</head>
+<body class="stage-page" data-tone="dark" data-page="stage1">
+<header data-site-header></header>
+<main class="stage-wrap">
+  <div class="stage-crumb">
+    <span><a href="/chapters/">篇章总览</a> / 阶段一 · 创业投资选址</span>
+    <span id="s1-save-hint">状态自动同步</span>
+  </div>
+
+  <section class="stage-hero">
+    <div class="stage-hero-left">
+      <img class="stage-hero-avatar" src="/images/avatar_coach.webp" alt="">
+      <div>
+        <div class="stage-kicker">Stage 01 · Venture &amp; Site Selection</div>
+        <h1>创业投资选址 · 商业计划轻沙盘</h1>
+        <p>四校地理梯度选址、市场情报甄别、商业模式画布、资金与派费推演、三方谈判及 100 分综合评审。</p>
+      </div>
+    </div>
+    <div class="stage-hero-actions">
+      <button id="btn-s1-save" class="s-btn" type="button">保存草稿</button>
+      <button id="btn-s1-reset" class="s-btn s-btn-danger" type="button">清空重来</button>
+    </div>
+  </section>
+
+  <div id="s1-auth-gate" class="auth-gate" hidden>
+    <h2>请先登录后进入阶段一</h2>
+    <p>你的选址方案、情报记录、商业画布与评审成绩会按账号保存在云端。</p>
+    <a class="s-btn s-btn-primary" href="/login/?next=%2Fstage1%2F">前往登录 / 注册</a>
+  </div>
+
+  <div id="s1-root" hidden>
+    <nav id="s1-tabs" class="stage-tabs" aria-label="阶段一步骤"></nav>
+    <div id="s1-view"></div>
+  </div>
+</main>
+<footer data-site-footer></footer>
+<div id="s1-toast" class="s-toast" hidden></div>
+<script type="module" src="/site.js"></script>
+<script type="module" src="./stage1.js?v=20261229d"></script>
+</body>
+</html>
